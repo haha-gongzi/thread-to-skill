@@ -2,25 +2,29 @@ import json
 import tempfile
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
+from dataclasses import replace
 from io import StringIO
 from pathlib import Path
+from unittest.mock import patch
 
 from thread_to_skill.cli import main
+from thread_to_skill.config import Config
+from thread_to_skill.models import Thread
+from thread_to_skill.store import Store
 
 FIXTURES = Path(__file__).resolve().parent / "fixtures"
 SLACK = FIXTURES / "slack-export"
+DISCORD = FIXTURES / "discord" / "incidents.json"
 
 
 class CLITests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
         self.home = self.root / ".thread2skill"
         self.project = self.root / "project"
         self.project.mkdir()
-
-    def tearDown(self):
-        self.temp.cleanup()
 
     def run_cli(self, *args):
         stdout, stderr = StringIO(), StringIO()
@@ -126,8 +130,117 @@ class CLITests(unittest.TestCase):
         stats = json.loads(output)
         self.assertEqual(
             stats["by_channel"],
-            {"engineering": {"threads": 1, "skills": 1}}
+            [{"source": "slack", "channel": "engineering", "threads": 1, "skills": 1}]
         )
+
+    def test_stats_regression_empty_text_offers_ingest(self):
+        code, _, stderr = self.run_cli("init", "--provider", "offline")
+        self.assertEqual((code, stderr), (0, ""))
+
+        code, output, stderr = self.run_cli(
+            "stats", "--by-source", "--by-channel", "--timeline"
+        )
+
+        self.assertEqual((code, stderr), (0, ""))
+        self.assertIn("t2s ingest <path>", output)
+        for heading in ("By source", "By channel", "Timeline"):
+            self.assertNotIn(heading, output)
+
+    def test_stats_regression_same_channel_name_across_sources(self):
+        code, _, stderr = self.run_cli("init", "--provider", "offline")
+        self.assertEqual((code, stderr), (0, ""))
+        skill_slugs = set()
+        for source, export in (("slack", SLACK), ("discord", DISCORD)):
+            code, output, stderr = self.run_cli(
+                "ingest", str(export), "--channel", "general", "--json"
+            )
+            self.assertEqual((code, stderr), (0, ""))
+            thread, = json.loads(output)
+            self.assertEqual((thread["source"], thread["channel"]), (source, "general"))
+            code, output, stderr = self.run_cli(
+                "distill", thread["id"], "--provider", "offline", "--on-duplicate", "new", "--json"
+            )
+            self.assertEqual((code, stderr), (0, ""))
+            skill_slugs.add(json.loads(output)["slug"])
+        self.assertEqual(len(skill_slugs), 2)
+
+        code, output, stderr = self.run_cli("stats", "--by-channel", "--json")
+
+        self.assertEqual((code, stderr), (0, ""))
+        self.assertEqual(json.loads(output)["by_channel"], [
+            {"source": "discord", "channel": "general", "threads": 1, "skills": 1},
+            {"source": "slack", "channel": "general", "threads": 1, "skills": 1},
+        ])
+
+    def test_stats_group_attribution_and_order(self):
+        first_thread_id, first_skill = self.init_and_distill()
+        store = Store(Config.load(self.home).db_path)
+        self.addCleanup(store.close)
+        thread_ids = {}
+        for source, channel in (
+            ("slack", "engineering"),
+            ("slack", "general"),
+            ("discord", "ops"),
+            ("discord", "general"),
+            ("whatsapp", "release"),
+        ):
+            thread = Thread.create(source=source, channel=channel, thread_key="fixture", messages=[])
+            store.add_thread(thread)
+            thread_ids[(source, channel)] = thread.id
+
+        skill = store.get_skill(first_skill["slug"])
+        self.assertIsNotNone(skill)
+        discord_general = thread_ids[("discord", "general")]
+        store.save_skill(replace(skill, source_threads=[
+            first_thread_id,
+            first_thread_id,
+            thread_ids[("slack", "engineering")],
+            thread_ids[("slack", "general")],
+            discord_general,
+            "unknown-thread",
+        ]))
+        store.save_skill(replace(skill, slug="fixture-general", source_threads=[discord_general]))
+        store.save_skill(replace(skill, slug="fixture-ops", source_threads=[thread_ids[("discord", "ops")]]))
+
+        code, output, stderr = self.run_cli("stats", "--by-source", "--by-channel", "--json")
+        self.assertEqual((code, stderr), (0, ""))
+        stats = json.loads(output)
+        self.assertEqual((stats["threads"], stats["skills"]), (6, 3))
+        self.assertEqual(stats["by_source"], {
+            "slack": {"threads": 3, "skills": 1},
+            "discord": {"threads": 2, "skills": 3},
+            "whatsapp": {"threads": 1, "skills": 0},
+        })
+        self.assertEqual(stats["by_channel"], [
+            {"source": "discord", "channel": "general", "threads": 1, "skills": 2},
+            {"source": "discord", "channel": "ops", "threads": 1, "skills": 1},
+            {"source": "slack", "channel": "engineering", "threads": 2, "skills": 1},
+            {"source": "slack", "channel": "general", "threads": 1, "skills": 1},
+            {"source": "whatsapp", "channel": "release", "threads": 1, "skills": 0},
+        ])
+
+        code, output, stderr = self.run_cli("stats", "--by-source", "--by-channel")
+        self.assertEqual((code, stderr), (0, ""))
+        self.assertIn("By source", output)
+        self.assertIn("By channel", output)
+        self.assertRegex(output, r"(?m)^SOURCE +CHANNEL +THREADS +SKILLS$")
+        self.assertRegex(output, r"(?m)^discord +general +1 +2$")
+        self.assertRegex(output, r"(?m)^slack +general +1 +1$")
+
+    def test_stats_threads_without_skills(self):
+        self.assertEqual(self.run_cli("init", "--provider", "offline")[0], 0)
+        self.assertEqual(self.run_cli("ingest", str(SLACK))[0], 0)
+
+        code, output, stderr = self.run_cli("stats", "--by-source", "--by-channel", "--timeline")
+
+        self.assertEqual((code, stderr), (0, ""))
+        self.assertIn("threads 1 · skills 0", output)
+        self.assertIn("By source", output)
+        self.assertIn("By channel", output)
+        self.assertIn("Timeline", output)
+        self.assertRegex(output, r"(?m)^slack +1 +0$")
+        self.assertRegex(output, r"(?m)^slack +engineering +1 +0$")
+        self.assertNotIn("Workspace is empty", output)
 
     def test_stats_timeline(self):
         self.init_and_distill()
@@ -158,8 +271,10 @@ class CLITests(unittest.TestCase):
 
         self.assertEqual(stats["threads"], 0)
         self.assertEqual(stats["skills"], 0)
+        self.assertEqual(stats["by_status"], {})
+        self.assertEqual(stats["by_category"], {})
         self.assertEqual(stats["by_source"], {})
-        self.assertEqual(stats["by_channel"], {})
+        self.assertEqual(stats["by_channel"], [])
         self.assertEqual(len(stats["timeline"]), 12)
 
         for item in stats["timeline"].values():
@@ -167,20 +282,33 @@ class CLITests(unittest.TestCase):
             self.assertEqual(item["distilled"], 0)
 
     def test_stats_combined_flags(self):
-        self.init_and_distill()
+        _, skill = self.init_and_distill()
+        code, output, stderr = self.run_cli("stats", "--json")
+        self.assertEqual((code, stderr), (0, ""))
+        base = json.loads(output)
+        self.assertEqual(base, {
+            "threads": 1,
+            "skills": 1,
+            "by_status": {skill["status"]: 1},
+            "by_category": {skill["category"]: 1},
+        })
 
-        code, output, _ = self.run_cli(
-            "stats", "--by-source", "--by-channel",
-            "--timeline", "--json"
-        )
-        self.assertEqual(code, 0)
-        stats = json.loads(output)
+        flags = {"by_source": "--by-source", "by_channel": "--by-channel", "timeline": "--timeline"}
+        timeline = {"2026-W49": {"ingested": 1, "distilled": 1}}
+        # Test flag selection independently of week rollover between CLI calls.
+        with patch.object(Store, "stats_timeline", return_value=timeline):
+            code, output, stderr = self.run_cli("stats", *flags.values(), "--json")
+            self.assertEqual((code, stderr), (0, ""))
+            combined = json.loads(output)
+            self.assertEqual(combined.keys(), base.keys() | flags.keys())
+            self.assertEqual(combined["timeline"], timeline)
 
-        self.assertEqual(stats["threads"], 1)
-        self.assertEqual(stats["skills"], 1)
-        self.assertIn("by_source", stats)
-        self.assertIn("by_channel", stats)
-        self.assertIn("timeline", stats)
+            for key, flag in flags.items():
+                with self.subTest(flag=flag):
+                    code, output, stderr = self.run_cli("stats", flag, "--json")
+                    self.assertEqual((code, stderr), (0, ""))
+                    self.assertEqual(json.loads(output), {**base, key: combined[key]})
+
     def test_duplicate_merge_increments_version(self):
         thread_id, first = self.init_and_distill()
         code, output, _ = self.run_cli(

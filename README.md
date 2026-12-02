@@ -19,6 +19,7 @@
 <p align="center">
   <a href="#why">Why</a> ·
   <a href="#quickstart">Quickstart</a> ·
+  <a href="#ec602-track-1-reproduction">EC602</a> ·
   <a href="#how-it-works">How it works</a> ·
   <a href="#harness-support">Harnesses</a> ·
   <a href="#the-self-improvement-loop">Self-improvement</a> ·
@@ -69,6 +70,31 @@ It is not a summary. It is a reusable operating procedure.
 <p align="center">
   <img src="docs/assets/screenshot-ingest.png" alt="Thread to Skills ingesting a Slack export, redacting secrets, and indexing the thread" width="100%">
 </p>
+
+---
+
+## EC602 Track 1 reproduction
+
+The team fork implements Issue #33 for EC602 Design by Software, Fall 2026. The project starts from `f016d9d6ef13f02321cfd2e6e25a19079cd8c946` and builds on the team's `ec602-issue33` branch. This build covers source and channel breakdowns, a 12-week timeline, and JSON output. It adds actionable empty-workspace output and distinguishes channels by source and name. [Team fork](https://github.com/haha-gongzi/thread-to-skill) · [Issue #33](https://github.com/fuleinist/thread-to-skill/issues/33)
+
+Extract `EC602_ISSUE33_REVIEW.zip` and run these commands inside the extracted `thread-to-skill/` directory. The reviewed changes are in the archive and on a local development branch. The run used Python 3.14 with uv on macOS arm64. The project has zero third-party runtime dependencies.
+
+```bash
+uv venv --python 3.14 .venv
+uv pip install --python .venv/bin/python -e .
+.venv/bin/python -m unittest discover -s tests -v
+.venv/bin/python -m compileall -q src
+.venv/bin/python examples/demo_stats.py
+```
+
+The offline demo starts a temporary workspace, imports synthetic exports, and runs both forms of the extended stats command. To run them directly, set `workspace` to the path of an initialized workspace.
+
+```bash
+.venv/bin/t2s --home "$workspace" stats --by-source --by-channel --timeline
+.venv/bin/t2s --home "$workspace" stats --by-source --by-channel --timeline --json
+```
+
+See [DEMO.md](DEMO.md) for the five-minute walkthrough and [the CLI reference](docs/cli.md#t2s-stats) for field definitions.
 
 ---
 

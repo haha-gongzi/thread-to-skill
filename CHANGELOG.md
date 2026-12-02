@@ -2,6 +2,17 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses semantic versioning.
 
+## [Unreleased]
+
+### Added
+
+- Extended `t2s stats` with `--by-source`, `--by-channel`, and `--timeline` in text and JSON for Issue #33.
+
+### Fixed
+
+- Empty workspaces show a short ingest hint in text mode. Workspaces with threads still show counts before distillation.
+- Channel statistics distinguish source and channel name, and count a skill once per group. `by_channel` JSON now returns ordered records with both identity fields.
+
 ## [0.1.0] — 2026-11-01
 
 First public version.

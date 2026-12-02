@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import sqlite3
 from pathlib import Path
-from typing import Any, Iterable
+from typing import Any, Iterable, TypedDict
 
 from .models import Skill, Thread
 from .util import ensure_dir, now_iso
@@ -76,6 +76,13 @@ CREATE VIRTUAL TABLE IF NOT EXISTS skills_fts USING fts5(
     body
 );
 """
+
+
+class ChannelStats(TypedDict):
+    source: str
+    channel: str
+    threads: int
+    skills: int
 
 
 class Store:
@@ -401,22 +408,24 @@ class Store:
 
         return result
     
-    def stats_by_channel(self) -> dict[str, Any]:
+    def stats_by_channel(self) -> list[ChannelStats]:
+        """Return channel counts ordered by skills, then source and channel."""
         rows = self.conn.execute(
-            "SELECT id, channel FROM threads"
+            "SELECT id, source, channel FROM threads"
         ).fetchall()
 
-        result = {}
-        thread_channels = {}
+        result: dict[tuple[str, str], ChannelStats] = {}
+        thread_channels: dict[str, tuple[str, str]] = {}
 
         for row in rows:
-            channel = row["channel"]
-            thread_channels[row["id"]] = channel
+            source, channel = row["source"], row["channel"]
+            identity = (source, channel)
+            thread_channels[row["id"]] = identity
 
-            if channel not in result:
-                result[channel] = {"threads": 0, "skills": 0}
+            if identity not in result:
+                result[identity] = {"source": source, "channel": channel, "threads": 0, "skills": 0}
 
-            result[channel]["threads"] += 1
+            result[identity]["threads"] += 1
 
         skills = self.conn.execute(
             "SELECT source_threads FROM skills"
@@ -429,15 +438,13 @@ class Store:
                 if thread_id in thread_channels
             }
 
-            for channel in channels:
-                result[channel]["skills"] += 1
+            for identity in channels:
+                result[identity]["skills"] += 1
 
-        return dict(sorted(
-            result.items(),
-            key=lambda item: (-item[1]["skills"], item[0])
-        ))
-    
+        return sorted(result.values(), key=lambda row: (-row["skills"], row["source"], row["channel"]))
+
     def stats_timeline(self) -> dict[str, Any]:
+        """Count current threads by last ingest and successful distillation events by local ISO week."""
         from datetime import datetime, timedelta
 
         today = datetime.now().date()

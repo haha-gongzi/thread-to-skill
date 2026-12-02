@@ -245,16 +245,35 @@ t2s stats --timeline
 t2s stats --by-source --by-channel --timeline --json
 ```
 
-Shows thread/skill counts, status distribution, category distribution, and recent events.
+The text view shows totals, skill status and category counts when available, and recent events. An initialized workspace with zero threads and zero skills shows `t2s ingest <path>` guidance. A workspace with threads and zero skills still shows its thread total and any requested breakdowns.
 
-Additional statistics options:
+- `--by-source` groups indexed threads by source, such as `slack` or `discord`.
+- `--by-channel` groups indexed threads by the pair `(source, channel)`. The table has both columns. It includes every group, ordered by descending skill count, then ascending source and channel name for ties.
+- `--timeline` displays the current local ISO week and the previous 11, from oldest to newest. Each week starts on local Monday and uses its ISO week-year. Weeks with no activity have zero counts.
+- `--json` returns a single JSON object. The base fields are `threads`, `skills`, `by_status`, and `by_category`. Select any combination of breakdown flags to add the corresponding `by_source`, `by_channel`, and `timeline` fields. `by_source` maps source names to counts, while `timeline` maps `YYYY-Www` keys to counters.
 
-- `--by-source`: Show thread and skill counts grouped by source.
-- `--by-channel`: Show thread and skill counts grouped by channel, sorted by skill count in descending order.
-- `--timeline`: Show weekly ingestion and distillation counts for the last 12 calendar weeks, including the current week. Weeks are based on local time.
-- `--json`: Output statistics in JSON format.
+A skill contributes once to each source or channel group represented by its indexed thread references. Multiple references in a group count once, and a skill linked across groups contributes to each of them. As a result, adding group skill counts can exceed the workspace skill total. References to absent threads contribute no group counts.
 
-These options can be combined. A skill associated with multiple threads from the same source or channel is counted only once within that group.
+`ingested` counts currently indexed threads in the week of their most recent `ingested_at`. Re-ingesting the same thread moves its single count to the newer week. `distilled` counts successful `distilled` events. Two successful distillations of one thread can count as one indexed ingest and two distillations within the window. The index stores the latest ingest timestamp for each thread, so earlier ingest operations are unavailable to this view.
+
+In a fresh initialized workspace, requested JSON extensions are `{}` for `by_source`, `[]` for `by_channel`, and all twelve zero-filled weeks for `timeline`. The text guidance appears only in text mode.
+
+For example, `t2s stats --by-channel --json` can return:
+
+```json
+{
+  "threads": 2,
+  "skills": 2,
+  "by_status": {"active": 2},
+  "by_category": {"engineering/testing": 1, "operations/incidents": 1},
+  "by_channel": [
+    {"source": "discord", "channel": "general", "threads": 1, "skills": 1},
+    {"source": "slack", "channel": "general", "threads": 1, "skills": 1}
+  ]
+}
+```
+
+The initial team version keyed `by_channel` by name, so it represented these two `general` channels as a single entry. The array carries both identity fields independently and preserves the same row order as the table. Consumers of the earlier structure should read the records and use both fields as the group identity.
 
 ---
 

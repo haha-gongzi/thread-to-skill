@@ -565,6 +565,10 @@ def cmd_validate(args: argparse.Namespace) -> int:
 def cmd_stats(args: argparse.Namespace) -> int:
     config, store = _open(args)
     stats = store.stats()
+    if not args.json and stats["threads"] == stats["skills"] == 0:
+        _print("Workspace is empty. Run `t2s ingest <path>` to import threads.")
+        return 0
+
     if args.by_source:
         stats["by_source"] = store.stats_by_source()
 
@@ -573,6 +577,7 @@ def cmd_stats(args: argparse.Namespace) -> int:
 
     if args.timeline:
         stats["timeline"] = store.stats_timeline()
+
     if args.json:
         _print(json.dumps(stats, ensure_ascii=False, indent=2))
         return 0
@@ -585,7 +590,7 @@ def cmd_stats(args: argparse.Namespace) -> int:
         _print(bold("By category"))
         rows = [[category, category_label(category), str(count)] for category, count in stats["by_category"].items()]
         _print(_table(["CATEGORY", "LABEL", "SKILLS"], rows))
-    if args.by_source:
+    if stats.get("by_source"):
         _print("")
         _print(bold("By source"))
         rows = [
@@ -594,14 +599,14 @@ def cmd_stats(args: argparse.Namespace) -> int:
         ]
         _print(_table(["SOURCE", "THREADS", "SKILLS"], rows))
 
-    if args.by_channel:
+    if stats.get("by_channel"):
         _print("")
         _print(bold("By channel"))
         rows = [
-            [channel, str(data["threads"]), str(data["skills"])]
-            for channel, data in stats["by_channel"].items()
+            [row["source"], row["channel"], str(row["threads"]), str(row["skills"])]
+            for row in stats["by_channel"]
         ]
-        _print(_table(["CHANNEL", "THREADS", "SKILLS"], rows))
+        _print(_table(["SOURCE", "CHANNEL", "THREADS", "SKILLS"], rows))
 
     if args.timeline:
         _print("")
