@@ -616,6 +616,7 @@ def cmd_stats(args: argparse.Namespace) -> int:
             for week, data in stats["timeline"].items()
         ]
         _print(_table(["WEEK", "INGESTED", "DISTILLED"], rows))
+        _print(dim("Timeline counts recorded events only. Earlier ingestions may be missing."))
     recent = store.list_events(limit=8)
     if recent:
         _print("")

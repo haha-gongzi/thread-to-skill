@@ -12,6 +12,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 - Empty workspaces show a short ingest hint in text mode. Workspaces with threads still show counts before distillation.
 - Channel statistics distinguish source and channel name, and count a skill once per group. `by_channel` JSON now returns ordered records with both identity fields.
+- The timeline counts successful thread ingestions and skill saves, including repeated imports and merges. Thread indexing and ingestion event recording commit together. Earlier unrecorded ingestions remain absent, and recorded distillation history remains available.
 
 ## [0.1.0] — 2026-11-01
 

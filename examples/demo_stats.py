@@ -28,25 +28,34 @@ def main() -> None:
         print("\nEmpty workspace")
         run_cli(workspace, "stats", *BREAKDOWNS)
 
-        exports = (
-            FIXTURES / "slack-export",
-            FIXTURES / "discord" / "incidents.json",
-        )
-        thread_ids = []
+        slack_export = FIXTURES / "slack-export"
+        exports = (slack_export, FIXTURES / "discord" / "incidents.json")
+        thread_ids = {}
         for export in exports:
-            threads = json.loads(
+            thread, = json.loads(
                 run_cli(workspace, "ingest", str(export), "--channel", "general", "--json")
             )
-            thread_ids.extend(thread["id"] for thread in threads)
+            thread_ids[thread["source"]] = thread["id"]
 
         print("\nThreads before distillation")
         run_cli(workspace, "stats", "--by-source", "--by-channel")
-        for thread_id in thread_ids:
+        for thread_id in thread_ids.values():
             run_cli(workspace, "distill", thread_id, "--provider", "offline")
 
-        print("\nWorkspace after offline distillation")
+        print("\nRepeat the Slack import and merge its existing skill")
+        run_cli(workspace, "ingest", str(slack_export), "--channel", "general")
+        run_cli(workspace, "distill", thread_ids["slack"], "--provider", "offline", "--on-duplicate", "merge")
+
+        print("\nWorkspace after re-ingestion and merge")
         run_cli(workspace, "stats", *BREAKDOWNS)
-        run_cli(workspace, "stats", *BREAKDOWNS, "--json")
+        stats = json.loads(run_cli(workspace, "stats", *BREAKDOWNS, "--json"))
+        weeks = stats["timeline"].values()
+        ingested = sum(week["ingested"] for week in weeks)
+        distilled = sum(week["distilled"] for week in weeks)
+        print(
+            f"\nWorkspace totals: {stats['threads']} threads, {stats['skills']} skills."
+            f" Timeline totals: {ingested} ingestions, {distilled} successful skill saves."
+        )
         run_cli(workspace, "validate", "--all")
 
 

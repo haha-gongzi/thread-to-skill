@@ -58,7 +58,7 @@ t2s ingest ./slack-export --json
 | `--title` | first line | Override the thread title |
 | `--json` | off | Machine-readable output |
 
-Each accepted thread is written to `threads/<id>.json` after redaction and upserted into SQLite.
+Each accepted thread is written to `threads/<id>.json` after redaction. SQLite then commits the thread upsert and one `ingested` event together. The counting unit is one successful thread save, including a re-import of the same thread. If a later thread in the command fails, earlier successful thread saves and their events remain.
 
 ---
 
@@ -249,12 +249,14 @@ The text view shows totals, skill status and category counts when available, and
 
 - `--by-source` groups indexed threads by source, such as `slack` or `discord`.
 - `--by-channel` groups indexed threads by the pair `(source, channel)`. The table has both columns. It includes every group, ordered by descending skill count, then ascending source and channel name for ties.
-- `--timeline` displays the current local ISO week and the previous 11, from oldest to newest. Each week starts on local Monday and uses its ISO week-year. Weeks with no activity have zero counts.
+- `--timeline` displays the current local ISO week and the previous 11, from oldest to newest. Each week starts on local Monday and uses its ISO week-year. Weeks with no recorded events have zero counts.
 - `--json` returns a single JSON object. The base fields are `threads`, `skills`, `by_status`, and `by_category`. Select any combination of breakdown flags to add the corresponding `by_source`, `by_channel`, and `timeline` fields. `by_source` maps source names to counts, while `timeline` maps `YYYY-Www` keys to counters.
 
 A skill contributes once to each source or channel group represented by its indexed thread references. Multiple references in a group count once, and a skill linked across groups contributes to each of them. As a result, adding group skill counts can exceed the workspace skill total. References to absent threads contribute no group counts.
 
-`ingested` counts currently indexed threads in the week of their most recent `ingested_at`. Re-ingesting the same thread moves its single count to the newer week. `distilled` counts successful `distilled` events. Two successful distillations of one thread can count as one indexed ingest and two distillations within the window. The index stores the latest ingest timestamp for each thread, so earlier ingest operations are unavailable to this view.
+`ingested` counts one recorded event per successfully saved thread, including repeated imports of the same thread. `distilled` counts one event per successful skill save, including new skills and merges. Dry runs, skipped duplicates, and failed saves add no successful skill save events. Workspace totals and the source and channel views still describe the current index. One thread imported twice and distilled twice, with the second save merged into the first skill, contributes one current thread, one current skill, two ingestions, and two skill saves.
+
+Timeline ingestion history starts with actual `ingested` events recorded by this version. Older workspaces retain their recorded `distilled` events. Older ingestions were stored only as the latest timestamp for each indexed thread, so the timeline does not reconstruct those operations. A zero ingestion count means the week has no recorded ingestion events. Earlier imports may still have occurred. The text timeline includes this history note. The JSON timeline maintains its numeric `ingested` and `distilled` fields.
 
 In a fresh initialized workspace, requested JSON extensions are `{}` for `by_source`, `[]` for `by_channel`, and all twelve zero-filled weeks for `timeline`. The text guidance appears only in text mode.
 

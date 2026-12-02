@@ -77,7 +77,9 @@ It is not a summary. It is a reusable operating procedure.
 
 The team fork implements Issue #33 for EC602 Design by Software, Fall 2026. The project starts from `f016d9d6ef13f02321cfd2e6e25a19079cd8c946` and builds on the team's `ec602-issue33` branch. This build covers source and channel breakdowns, a 12-week timeline, and JSON output. It adds actionable empty-workspace output and distinguishes channels by source and name. [Team fork](https://github.com/haha-gongzi/thread-to-skill) · [Issue #33](https://github.com/fuleinist/thread-to-skill/issues/33)
 
-Extract `EC602_ISSUE33_REVIEW.zip` and run these commands inside the extracted `thread-to-skill/` directory. The reviewed changes are in the archive and on a local development branch. The run used Python 3.14 with uv on macOS arm64. The project has zero third-party runtime dependencies.
+The timeline counts each recorded successful thread ingestion and skill save, including re-imports and merges. Current thread and skill totals still describe the index. Earlier ingestion activity may be absent in existing workspaces, while recorded skill saves remain available.
+
+Extract `EC602_ISSUE33_PROPOSAL_REVIEW.zip` and run these commands inside the extracted `thread-to-skill/` directory. The reviewed changes are in the archive and on a local development branch. The run used Python 3.14 with uv on macOS arm64. The project has zero third-party runtime dependencies.
 
 ```bash
 uv venv --python 3.14 .venv
@@ -326,7 +328,7 @@ A PyPI release is planned. Until then, install from GitHub.
 | `t2s stats` | Show workspace counts, categories, and recent events |
 | `t2s stats --by-source` | Show thread and skill counts by source |
 | `t2s stats --by-channel` | Show thread and skill counts by channel |
-| `t2s stats --timeline` | Show weekly ingestion and distillation counts |
+| `t2s stats --timeline` | Show weekly recorded thread ingestions and skill saves |
 | `t2s doctor` | Check Python, workspace, SQLite, PATH, and provider keys |
 
 Full options: [docs/cli.md](docs/cli.md).

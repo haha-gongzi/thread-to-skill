@@ -97,7 +97,7 @@ store.save_skill ──► skills + skills_fts
 
 ### `events`
 
-Append-only log of `distilled`, `suggested`, and `feedback` events. Used by `t2s stats` and future review workflows.
+Append-only log of `ingested`, `distilled`, `suggested`, and `feedback` events. Ingestion writes its event and updates the thread index in one SQLite transaction. The timeline reads recorded `ingested` and `distilled` events.
 
 ### `skills_fts`
 

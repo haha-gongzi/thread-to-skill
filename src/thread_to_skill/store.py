@@ -105,38 +105,41 @@ class Store:
 
     # ------------------------------------------------------------------ threads
     def add_thread(self, thread: Thread) -> None:
-        self.conn.execute(
-            """
-            INSERT INTO threads (id, source, channel, title, started_at, ended_at, message_count,
-                                 participants, path, content_hash, ingested_at, extra)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-            ON CONFLICT(id) DO UPDATE SET
-                title=excluded.title,
-                started_at=excluded.started_at,
-                ended_at=excluded.ended_at,
-                message_count=excluded.message_count,
-                participants=excluded.participants,
-                path=excluded.path,
-                content_hash=excluded.content_hash,
-                ingested_at=excluded.ingested_at,
-                extra=excluded.extra
-            """,
-            (
-                thread.id,
-                thread.source,
-                thread.channel,
-                thread.title,
-                thread.started_at,
-                thread.ended_at,
-                thread.message_count,
-                json.dumps(thread.participants, ensure_ascii=False),
-                thread.raw_path,
-                thread.content_hash(),
-                now_iso(),
-                json.dumps(thread.extra, ensure_ascii=False),
-            ),
-        )
-        self.conn.commit()
+        """Index a thread and record its successful ingest in the same transaction."""
+        ts = now_iso()
+        with self.conn:
+            self.conn.execute(
+                """
+                INSERT INTO threads (id, source, channel, title, started_at, ended_at, message_count,
+                                     participants, path, content_hash, ingested_at, extra)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT(id) DO UPDATE SET
+                    title=excluded.title,
+                    started_at=excluded.started_at,
+                    ended_at=excluded.ended_at,
+                    message_count=excluded.message_count,
+                    participants=excluded.participants,
+                    path=excluded.path,
+                    content_hash=excluded.content_hash,
+                    ingested_at=excluded.ingested_at,
+                    extra=excluded.extra
+                """,
+                (
+                    thread.id,
+                    thread.source,
+                    thread.channel,
+                    thread.title,
+                    thread.started_at,
+                    thread.ended_at,
+                    thread.message_count,
+                    json.dumps(thread.participants, ensure_ascii=False),
+                    thread.raw_path,
+                    thread.content_hash(),
+                    ts,
+                    json.dumps(thread.extra, ensure_ascii=False),
+                ),
+            )
+            self._insert_event(ts, "ingested", thread_id=thread.id)
 
     def get_thread_row(self, thread_id: str) -> sqlite3.Row | None:
         return self.conn.execute("SELECT * FROM threads WHERE id = ?", (thread_id,)).fetchone()
@@ -346,11 +349,22 @@ class Store:
 
     # ------------------------------------------------------------------- events
     def record_event(self, kind: str, *, skill_slug: str = "", thread_id: str = "", data: dict[str, Any] | None = None) -> None:
+        self._insert_event(now_iso(), kind, skill_slug=skill_slug, thread_id=thread_id, data=data)
+        self.conn.commit()
+
+    def _insert_event(
+        self,
+        ts: str,
+        kind: str,
+        *,
+        skill_slug: str = "",
+        thread_id: str = "",
+        data: dict[str, Any] | None = None,
+    ) -> None:
         self.conn.execute(
             "INSERT INTO events (ts, kind, skill_slug, thread_id, data) VALUES (?, ?, ?, ?, ?)",
-            (now_iso(), kind, skill_slug, thread_id, json.dumps(data or {}, ensure_ascii=False)),
+            (ts, kind, skill_slug, thread_id, json.dumps(data or {}, ensure_ascii=False)),
         )
-        self.conn.commit()
 
     def list_events(self, skill_slug: str = "", limit: int = 50) -> list[dict[str, Any]]:
         if skill_slug:
@@ -444,7 +458,7 @@ class Store:
         return sorted(result.values(), key=lambda row: (-row["skills"], row["source"], row["channel"]))
 
     def stats_timeline(self) -> dict[str, Any]:
-        """Count current threads by last ingest and successful distillation events by local ISO week."""
+        """Count recorded successful ingests and skill saves by local ISO week."""
         from datetime import datetime, timedelta
 
         today = datetime.now().date()
@@ -458,25 +472,10 @@ class Store:
             key = f"{year}-W{number:02d}"
             result[key] = {"ingested": 0, "distilled": 0}
 
-        rows = self.conn.execute(
-            "SELECT ingested_at AS ts FROM threads"
-        ).fetchall()
-
-        for row in rows:
-            dt = datetime.fromisoformat(
-                row["ts"].replace("Z", "+00:00")
-            ).astimezone()
-
-            year, number, _ = dt.isocalendar()
-            key = f"{year}-W{number:02d}"
-
-            if key in result:
-                result[key]["ingested"] += 1
-
         events = self.conn.execute(
-            "SELECT ts FROM events WHERE kind = ?",
-            ("distilled",)
-        ).fetchall()
+            "SELECT ts, kind FROM events WHERE kind IN (?, ?)",
+            ("ingested", "distilled"),
+        )
 
         for event in events:
             dt = datetime.fromisoformat(
@@ -487,6 +486,6 @@ class Store:
             key = f"{year}-W{number:02d}"
 
             if key in result:
-                result[key]["distilled"] += 1
+                result[key][event["kind"]] += 1
 
         return result
