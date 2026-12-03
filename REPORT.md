@@ -42,9 +42,9 @@ The demo uses temporary storage, synthetic Slack and Discord exports, and the of
 
 ## Member contributions
 
-Zhenyu Shi handled the project’s initial preparation.
-Yiyang Hong completed the subsequent code development.
-Both members used Codex to assist their work.
+Zhenyu Shi implemented source and channel statistics and developed the associated CLI options and tests.
+
+Yiyang Hong implemented event-based timeline counting, improved empty-workspace handling, and updated regression tests and documentation.
 
 ## AI assistance
 
