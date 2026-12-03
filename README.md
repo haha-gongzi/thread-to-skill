@@ -75,11 +75,11 @@ It is not a summary. It is a reusable operating procedure.
 
 ## EC602 Track 1 reproduction
 
-The team fork implements Issue #33 for EC602 Design by Software, Fall 2026. The project starts from `f016d9d6ef13f02321cfd2e6e25a19079cd8c946` and builds on the team's `ec602-issue33` branch. This build covers source and channel breakdowns, a 12-week timeline, and JSON output. It adds actionable empty-workspace output and distinguishes channels by source and name. [Team fork](https://github.com/haha-gongzi/thread-to-skill) · [Issue #33](https://github.com/fuleinist/thread-to-skill/issues/33)
+The team fork implements Issue #33 for EC602 Design by Software, Fall 2026. The project starts from `f016d9d6ef13f02321cfd2e6e25a19079cd8c946`. The public `ec602-issue33` branch holds the initial implementation at `311190a`. The finished project is in the final review archive and on the local `ec602-stats-complete` branch. It adds source and channel breakdowns, a twelve-week timeline, JSON output, and empty-workspace guidance. [Team fork](https://github.com/haha-gongzi/thread-to-skill) · [Initial team branch](https://github.com/haha-gongzi/thread-to-skill/tree/ec602-issue33) · [Issue #33](https://github.com/fuleinist/thread-to-skill/issues/33)
 
 The timeline counts each recorded successful thread ingestion and skill save, including re-imports and merges. Current thread and skill totals still describe the index. Earlier ingestion activity may be absent in existing workspaces, while recorded skill saves remain available.
 
-Extract `EC602_ISSUE33_PROPOSAL_REVIEW.zip` and run these commands inside the extracted `thread-to-skill/` directory. The reviewed changes are in the archive and on a local development branch. The run used Python 3.14 with uv on macOS arm64. The project has zero third-party runtime dependencies.
+Extract `EC602_FINAL_REVIEW.zip` and run these commands inside the extracted `thread-to-skill/` directory. Implementation `3f98a2a` was verified on December 2, 2026 using Python 3.14 with uv on macOS arm64. The December 3 documentation pass retained that implementation. The project has zero third-party runtime dependencies.
 
 ```bash
 uv venv --python 3.14 .venv
@@ -96,7 +96,7 @@ The offline demo starts a temporary workspace, imports synthetic exports, and ru
 .venv/bin/t2s --home "$workspace" stats --by-source --by-channel --timeline --json
 ```
 
-See [DEMO.md](DEMO.md) for the five-minute walkthrough and [the CLI reference](docs/cli.md#t2s-stats) for field definitions.
+See the five-minute walkthrough, field definitions, and course report. [Demo walkthrough](DEMO.md) · [CLI reference](docs/cli.md#t2s-stats) · [Final report](REPORT.md)
 
 ---
 
