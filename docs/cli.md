@@ -262,3 +262,83 @@ Checks Python version, workspace, SQLite file, `t2s` on `PATH`, and provider env
 t2s version
 t2s --version
 ```
+
+
+## publish
+
+Publish a local skill bundle to GitHub or ClawHub.
+
+```bash
+t2s publish SLUG [OPTIONS]
+```
+
+| Argument | Description |
+| --- | --- |
+| SLUG | Local skill slug |
+| --target | github or clawhub; default: github |
+| --private | Request private publication |
+| --public | Explicitly allow public publication |
+| --org | GitHub organization |
+| --repo | Custom GitHub repository name |
+| --include-references | Include source conversation references |
+| --dry-run | Preview without network operations |
+| --json | Return structured JSON output |
+
+The default GitHub repository name is `skills-SLUG`.
+
+The default bundle contains:
+
+- SKILL.md
+- metadata.json
+- README.md
+
+Source references are excluded unless explicitly requested.
+Detected sensitive information causes publication to fail.
+
+ClawHub requires `--public`.
+
+## import
+
+Import a compatible published skill into the local workspace.
+
+```bash
+t2s import SOURCE [OPTIONS]
+```
+
+| Argument | Description |
+| --- | --- |
+| SOURCE | GitHub owner/repository, GitHub URL, or ClawHub slug |
+| --target | github or clawhub; default: github |
+| --json | Return structured JSON output |
+
+The importer validates bundle files, rejects duplicate skills,
+checks detectable sensitive information, sanitizes metadata,
+and registers the skill in the local SQLite index.
+
+Source conversation reference files are not imported.
+
+GitHub and ClawHub subprocess operations use a 120-second
+timeout per command.
+
+### Examples
+
+```bash
+t2s publish my-skill --dry-run --json
+t2s publish my-skill --target github
+t2s publish my-skill --target clawhub --public
+
+t2s import owner/repository --target github
+t2s import my-skill --target clawhub
+
+t2s list
+t2s validate --all
+```
+
+### Limitations
+
+- Remote operations require the corresponding external CLI.
+- Live platform compatibility has not been verified.
+- Import requires a compatible bundle with SKILL.md
+  and metadata.json.
+- Existing GitHub repositories are not updated automatically.
+- Sensitive information detection is not exhaustive.

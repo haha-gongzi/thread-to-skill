@@ -1,3 +1,4 @@
+
 <p align="center">
   <img src="docs/assets/logo.svg" alt="Thread to Skills — turn conversations into compounding agent skills" width="100%">
 </p>
@@ -374,3 +375,82 @@ Generated skills are yours. The converter ships no conversation content and no t
 <p align="center">
   <sub>Built for the threads that deserved a better ending.</sub>
 </p>
+
+
+
+## Publishing and importing skills
+
+Skills can be shared through GitHub or ClawHub using
+the `publish` and `import` commands.
+
+### Preview a publication
+
+```bash
+t2s publish my-skill --dry-run
+t2s publish my-skill --dry-run --json
+```
+
+Dry runs display the publication plan without making
+network requests.
+
+### Publish to GitHub
+
+```bash
+t2s publish my-skill --target github
+t2s publish my-skill --target github --public
+t2s publish my-skill --target github --org my-org --repo my-repo
+```
+
+GitHub repositories are private by default.
+Public publication requires the explicit `--public` flag.
+
+GitHub publishing requires Git, GitHub CLI (`gh`),
+a configured Git identity, and an authenticated account.
+
+### Publish to ClawHub
+
+```bash
+t2s publish my-skill --target clawhub --public
+```
+
+ClawHub publishing requires the ClawHub CLI and
+explicit consent to public publication.
+
+### Import a published skill
+
+```bash
+t2s import owner/repository --target github
+t2s import https://github.com/owner/repository --target github
+t2s import my-skill --target clawhub
+```
+
+Imported bundles are validated and indexed in the local
+workspace. Existing skills are not overwritten.
+
+### Privacy and security
+
+- GitHub publishing is private by default.
+- Source conversation files are excluded by default.
+- Use `--include-references` only when sharing source
+  references is appropriate.
+- Bundles are checked for detectable sensitive information.
+- Symbolic links and unsafe bundle paths are restricted.
+- Automated checks cannot guarantee complete privacy.
+- Always review content before publishing.
+- Review imported skills before installing or using them.
+
+### Testing and limitations
+
+Run the complete test suite:
+
+```bash
+uv run python -m unittest discover -s tests -v
+```
+
+The EC602 Issue #23 implementation passes 72 automated
+tests, including 34 newly added tests.
+
+Remote operations are tested using mocked subprocesses.
+Live GitHub and ClawHub publishing and importing have
+not been verified. Import currently supports compatible
+thread-to-skill bundles containing SKILL.md and metadata.json.
