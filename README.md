@@ -75,12 +75,12 @@ It is not a summary. It is a reusable operating procedure.
 
 ## EC602 final project reproduction
 
-**Fall 2026 · Track 1 · Yiyang Hong and Zhenyu Shi.** The final branch contains both Issue #23 (skill publishing and importing) and Issue #33 (source, channel, and timeline statistics). [EC602 final branch](https://github.com/haha-gongzi/thread-to-skill/tree/ec602-final-23-33)
+**Fall 2026 · Track 1 · Yiyang Hong and Zhenyu Shi.** The final branch contains both Issue #23 (skill publishing and importing) and Issue #33 (source, channel, and timeline statistics). [EC602 final branch](https://github.com/levitatting/thread-to-skill/tree/ec602-final-23-33)
 
 With Git and uv installed, run the following in Bash or zsh on macOS.
 
 ```bash
-git clone --branch ec602-final-23-33 --single-branch https://github.com/haha-gongzi/thread-to-skill.git thread-to-skill-ec602
+git clone --branch ec602-final-23-33 --single-branch https://github.com/levitatting/thread-to-skill.git thread-to-skill-ec602
 cd thread-to-skill-ec602
 uv sync
 uv run python -m unittest discover -s tests -v
