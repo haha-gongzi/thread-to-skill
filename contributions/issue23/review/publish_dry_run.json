@@ -1,0 +1,16 @@
+{
+  "slug": "issue23-demo",
+  "target": "github",
+  "repository": "skills-issue23-demo",
+  "private": true,
+  "files": [
+    "README.md",
+    "SKILL.md",
+    "metadata.json"
+  ],
+  "warnings": [
+    "Review all generated content before publishing. Automated redaction cannot detect every private detail.",
+    "Source conversation references are excluded."
+  ],
+  "dry_run": true
+}

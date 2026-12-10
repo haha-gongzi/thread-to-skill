@@ -18,6 +18,8 @@ from .feedback import apply_feedback, feedback_summary
 from .hooks import ALL_HOOK_HARNESSES, install_hooks
 from .install import ALL_HARNESSES, DEFAULT_HARNESSES, install_many
 from .models import Thread
+from .publish import prepare_publish, publish_github, publish_clawhub
+from .importer import import_github, import_clawhub
 from .providers import ProviderError, get_provider
 from .redact import redact_thread
 from .search import format_suggestions, suggest_skills
@@ -562,6 +564,94 @@ def cmd_validate(args: argparse.Namespace) -> int:
     return 1 if errors else 0
 
 
+def cmd_publish(args: argparse.Namespace) -> int:
+    config, store = _open(args)
+    skill = _resolve_skill(store, args.slug)
+
+    plan = prepare_publish(
+        skill,
+        target=args.target,
+        private=not args.public,
+        org=args.org,
+        repo=args.repo,
+        include_references=args.include_references,
+        custom_patterns=config.custom_redactions,
+    )
+
+    if not args.dry_run:
+        for warning in plan.warnings:
+            print(safe_console_text(f"Note: {warning}"), file=sys.stderr)
+
+        if plan.target == "github":
+            result = publish_github(plan)
+        else:
+            result = publish_clawhub(plan)
+
+        if args.json:
+            _print(json.dumps({
+                "target": plan.target,
+                "slug": plan.slug,
+                "result": result,
+                "dry_run": False,
+            }, ensure_ascii=False, indent=2))
+        else:
+            _print(result)
+        return 0
+
+    payload = plan.to_dict()
+    payload["dry_run"] = True
+
+    if args.json:
+        _print(json.dumps(payload, ensure_ascii=False, indent=2))
+        return 0
+
+    _print("Publish dry run")
+    _print(f"  Skill: {plan.slug}")
+    _print(f"  Target: {plan.target}")
+    _print(f"  Repository: {plan.repository}")
+    _print(f"  Visibility: {'private' if plan.private else 'public'}")
+    _print("  Files:")
+    for filename in sorted(plan.files):
+        _print(f"    {filename}")
+    for warning in plan.warnings:
+        _print(f"  Note: {warning}")
+    _print("No network requests were made.")
+    return 0
+
+
+def cmd_import(args: argparse.Namespace) -> int:
+    config, store = _open(args)
+
+    if args.target == "github":
+        skill = import_github(
+            args.source,
+            config.skills_dir,
+            store,
+        )
+    else:
+        skill = import_clawhub(
+            args.source,
+            config.skills_dir,
+            store,
+        )
+
+    if args.json:
+        _print(json.dumps(
+            skill.to_dict(),
+            ensure_ascii=False,
+            indent=2,
+        ))
+        return 0
+
+    _print(green("Skill imported successfully"))
+    _print(f"  Slug: {skill.slug}")
+    _print(f"  Title: {skill.title}")
+    _print(f"  Category: {skill.category}")
+    _print(f"  Path: {skill.path}")
+    _print(f"  Target: {args.target}")
+
+    return 0
+
 def cmd_stats(args: argparse.Namespace) -> int:
     config, store = _open(args)
     stats = store.stats()
@@ -766,6 +856,40 @@ def build_parser() -> argparse.ArgumentParser:
     validate.add_argument("slug", nargs="?")
     validate.add_argument("--all", action="store_true")
     validate.set_defaults(func=cmd_validate)
+
+    publish = sub.add_parser(
+        "publish", help="Publish a skill to an external platform"
+    )
+    publish.add_argument("slug")
+    publish.add_argument(
+        "--target", choices=["github", "clawhub"], default="github"
+    )
+    visibility = publish.add_mutually_exclusive_group()
+    visibility.add_argument("--private", action="store_true")
+    visibility.add_argument("--public", action="store_true")
+    publish.add_argument("--org", default="")
+    publish.add_argument("--repo", default="")
+    publish.add_argument("--include-references", action="store_true")
+    publish.add_argument("--dry-run", action="store_true")
+    publish.add_argument("--json", action="store_true")
+    publish.set_defaults(func=cmd_publish)
+
+
+    importer = sub.add_parser(
+        "import", help="Import a published skill"
+    )
+    importer.add_argument(
+        "source", help="GitHub repository or ClawHub slug"
+    )
+    importer.add_argument(
+        "--target",
+        choices=["github", "clawhub"],
+        default="github",
+    )
+    importer.add_argument("--json", action="store_true")
+    importer.set_defaults(func=cmd_import)
+
+
 
     stats = sub.add_parser("stats", help="Show workspace statistics")
     stats.add_argument("--json", action="store_true")

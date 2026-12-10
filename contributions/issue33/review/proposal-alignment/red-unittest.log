@@ -1,0 +1,32 @@
+$ .venv/bin/python -m unittest discover -s tests -p test_stats_timeline.py -k reingest_and_redistill -v
+test_reingest_and_redistill_count_each_successful_operation (test_stats_timeline.StatsTimelineTests.test_reingest_and_redistill_count_each_successful_operation) ... FAIL
+
+======================================================================
+FAIL: test_reingest_and_redistill_count_each_successful_operation (test_stats_timeline.StatsTimelineTests.test_reingest_and_redistill_count_each_successful_operation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/metis/Projects/ec602-final/thread-to-skill/tests/test_stats_timeline.py", line 122, in test_reingest_and_redistill_count_each_successful_operation
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        {week: counts for week, counts in stats["timeline"].items() if any(counts.values())},
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        },
+        ^^
+    )
+    ^
+AssertionError: {'202[16 chars]ed': 0, 'distilled': 1}, '2026-W46': {'ingeste[18 chars]: 1}} != {'202[16 chars]ed': 1, 'distilled': 1}, '2026-W46': {'ingeste[18 chars]: 1}}
+- {'2026-W45': {'distilled': 1, 'ingested': 0},
+?                                           ^
+
++ {'2026-W45': {'distilled': 1, 'ingested': 1},
+?                                           ^
+
+   '2026-W46': {'distilled': 1, 'ingested': 1}}
+
+----------------------------------------------------------------------
+Ran 1 test in 0.027s
+
+FAILED (failures=1)
+
+Exit code: 1

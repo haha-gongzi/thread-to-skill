@@ -1,0 +1,22 @@
+2026-12-03T14:01:34-05:00
+$ git remote -v
+origin	https://github.com/haha-gongzi/thread-to-skill.git (fetch)
+origin	https://github.com/haha-gongzi/thread-to-skill.git (push)
+Exit code: 0
+$ git ls-remote --symref origin HEAD 'refs/heads/*' 'refs/tags/*'
+ref: refs/heads/main	HEAD
+6c77bbd5ea0f3d700ebb6ea972bf30dd0e88db05	HEAD
+311190a0785240fa1082f025399e6d9093d723b6	refs/heads/ec602-issue33
+6c77bbd5ea0f3d700ebb6ea972bf30dd0e88db05	refs/heads/main
+Exit code: 0
+$ git ls-remote --exit-code --heads origin refs/heads/ec602-stats-complete
+Exit code: 2
+HTTP 200 https://github.com/haha-gongzi/thread-to-skill
+HTTP 200 https://github.com/haha-gongzi/thread-to-skill/tree/ec602-issue33
+HTTP 200 https://github.com/fuleinist/thread-to-skill/issues/33
+HTTP 422 https://api.github.com/repos/haha-gongzi/thread-to-skill/commits/3f98a2a9d8a5cba12c4f552d8b8db1d479c8e95c
+No commit found for SHA: 3f98a2a9d8a5cba12c4f552d8b8db1d479c8e95c
+HTTP 422 https://api.github.com/repos/haha-gongzi/thread-to-skill/commits/90a63a0e5ef23675d0ccfe838ec6590b4aece6df
+No commit found for SHA: 90a63a0e5ef23675d0ccfe838ec6590b4aece6df
+Public fork and initial branch links verified. The accepted implementation and the final documentation commit are absent from the fork's exact-commit API, and the intended remote branch does not exist.
+Intended publication command: git push --set-upstream origin ec602-stats-complete:refs/heads/ec602-stats-complete

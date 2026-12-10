@@ -19,7 +19,7 @@
 <p align="center">
   <a href="#why">Why</a> ·
   <a href="#quickstart">Quickstart</a> ·
-  <a href="#ec602-track-1-reproduction">EC602</a> ·
+  <a href="#ec602-final-project-reproduction">EC602</a> ·
   <a href="#how-it-works">How it works</a> ·
   <a href="#harness-support">Harnesses</a> ·
   <a href="#the-self-improvement-loop">Self-improvement</a> ·
@@ -73,30 +73,24 @@ It is not a summary. It is a reusable operating procedure.
 
 ---
 
-## EC602 Track 1 reproduction
+## EC602 final project reproduction
 
-The team fork implements Issue #33 for EC602 Design by Software, Fall 2026. The project starts from `f016d9d6ef13f02321cfd2e6e25a19079cd8c946`. The public `ec602-issue33` branch holds the initial implementation at `311190a`. The finished project is in the final review archive and on the local `ec602-stats-complete` branch. It adds source and channel breakdowns, a twelve-week timeline, JSON output, and empty-workspace guidance. [Team fork](https://github.com/haha-gongzi/thread-to-skill) · [Initial team branch](https://github.com/haha-gongzi/thread-to-skill/tree/ec602-issue33) · [Issue #33](https://github.com/fuleinist/thread-to-skill/issues/33)
+**Fall 2026 · Track 1 · Yiyang Hong and Zhenyu Shi.** The final branch contains both Issue #23 (skill publishing and importing) and Issue #33 (source, channel, and timeline statistics). [EC602 final branch](https://github.com/haha-gongzi/thread-to-skill/tree/ec602-final-23-33)
 
-The timeline counts each recorded successful thread ingestion and skill save, including re-imports and merges. Current thread and skill totals still describe the index. Earlier ingestion activity may be absent in existing workspaces, while recorded skill saves remain available.
-
-Extract `EC602_FINAL_REVIEW.zip` and run these commands inside the extracted `thread-to-skill/` directory. Implementation `3f98a2a` was verified on December 2, 2026 using Python 3.14 with uv on macOS arm64. The December 3 documentation pass retained that implementation. The project has zero third-party runtime dependencies.
+With Git and uv installed, run the following in Bash or zsh on macOS.
 
 ```bash
-uv venv --python 3.14 .venv
-uv pip install --python .venv/bin/python -e .
-.venv/bin/python -m unittest discover -s tests -v
-.venv/bin/python -m compileall -q src
-.venv/bin/python examples/demo_stats.py
+git clone --branch ec602-final-23-33 --single-branch https://github.com/haha-gongzi/thread-to-skill.git thread-to-skill-ec602
+cd thread-to-skill-ec602
+uv sync
+uv run python -m unittest discover -s tests -v
+uv run python examples/demo_publish.py
+uv run python examples/demo_stats.py
+export EC602_FINAL_REPO="$(pwd -P)"
+bash presentation_demo/run_demo.sh check --after "$EC602_FINAL_REPO"
 ```
 
-The offline demo starts a temporary workspace, imports synthetic exports, and runs both forms of the extended stats command. To run them directly, set `workspace` to the path of an initialized workspace.
-
-```bash
-.venv/bin/t2s --home "$workspace" stats --by-source --by-channel --timeline
-.venv/bin/t2s --home "$workspace" stats --by-source --by-channel --timeline --json
-```
-
-See the five-minute walkthrough, field definitions, and course report. [Demo walkthrough](DEMO.md) · [CLI reference](docs/cli.md#t2s-stats) · [Final report](REPORT.md)
+The combined suite passed **90 tests** on December 9, 2026. The examples and rehearsal use synthetic data, dry-run publication, and mocked remote operations. The rehearsal includes the historical failure and corrected behavior for repeated ingestions across weeks. [Final report](REPORT.md) · [Demo walkthrough](DEMO.md) · [Verification results](FINALIZATION_REPORT.md)
 
 ---
 
@@ -276,7 +270,7 @@ Thread to Skills is built for conversations you would not paste into a random we
 - **No telemetry.** No analytics, no phone-home, no account.
 - **Redaction before storage.** Tokens, API keys, JWTs, emails, phone numbers, private IPs, credentials in URLs, and private keys are replaced before the normalized thread is written.
 - **Redacted transcript is the evidence.** `references/thread.md` contains the cleaned conversation, not the original export.
-- **LLM mode is explicit.** If you choose an API provider, the redacted thread is sent to that provider. That is the only network call the tool makes.
+- **LLM mode is explicit.** If you choose an API provider, the redacted thread is sent to that provider. Publishing and importing through external platforms also require network access, except publication dry runs.
 - **Opt out deliberately.** `t2s init --no-redact` exists for synthetic or public data. Do not use it on real customer conversations.
 
 Redaction is a safety net, not a guarantee. Review a generated skill before sharing it outside your team.
@@ -329,6 +323,8 @@ A PyPI release is planned. Until then, install from GitHub.
 | `t2s stats --by-source` | Show thread and skill counts by source |
 | `t2s stats --by-channel` | Show thread and skill counts by channel |
 | `t2s stats --timeline` | Show weekly recorded thread ingestions and skill saves |
+| `t2s publish <slug>` | Preview or publish a skill bundle |
+| `t2s import <source>` | Import a compatible published bundle |
 | `t2s doctor` | Check Python, workspace, SQLite, PATH, and provider keys |
 
 Full options: [docs/cli.md](docs/cli.md).
@@ -405,3 +401,77 @@ Generated skills are yours. The converter ships no conversation content and no t
 <p align="center">
   <sub>Built for the threads that deserved a better ending.</sub>
 </p>
+
+## Publishing and importing skills
+
+Skills can be shared through GitHub or ClawHub using
+the `publish` and `import` commands.
+
+### Preview a publication
+
+```bash
+t2s publish my-skill --dry-run
+t2s publish my-skill --dry-run --json
+```
+
+Dry runs display the publication plan without making
+network requests.
+
+### Publish to GitHub
+
+```bash
+t2s publish my-skill --target github
+t2s publish my-skill --target github --public
+t2s publish my-skill --target github --org my-org --repo my-repo
+```
+
+GitHub repositories are private by default.
+Public publication requires the explicit `--public` flag.
+
+GitHub publishing requires Git, GitHub CLI (`gh`),
+a configured Git identity, and an authenticated account.
+
+### Publish to ClawHub
+
+```bash
+t2s publish my-skill --target clawhub --public
+```
+
+ClawHub publishing requires the ClawHub CLI and
+explicit consent to public publication.
+
+### Import a published skill
+
+```bash
+t2s import owner/repository --target github
+t2s import https://github.com/owner/repository --target github
+t2s import my-skill --target clawhub
+```
+
+Imported bundles are validated and indexed in the local
+workspace. Existing skills are not overwritten.
+
+### Privacy and security
+
+- GitHub publishing is private by default.
+- Source conversation files are excluded by default.
+- Use `--include-references` only when sharing source
+  references is appropriate.
+- Bundles are checked for detectable sensitive information.
+- Symbolic links and unsafe bundle paths are restricted.
+- Automated checks cannot guarantee complete privacy.
+- Always review content before publishing.
+- Review imported skills before installing or using them.
+
+### Testing and limitations
+
+Run the complete test suite:
+
+```bash
+uv run python -m unittest discover -s tests -v
+```
+
+Remote operations are tested using mocked subprocesses.
+Live GitHub and ClawHub publishing and importing have
+not been verified. Import currently supports compatible
+thread-to-skill bundles containing SKILL.md and metadata.json.

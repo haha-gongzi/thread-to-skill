@@ -1,0 +1,12 @@
+$ git diff --check 3f98a2a9d8a5cba12c4f552d8b8db1d479c8e95c HEAD
+$ git diff --name-status 3f98a2a9d8a5cba12c4f552d8b8db1d479c8e95c HEAD
+M	AI_LOG.md
+M	README.md
+M	REPORT.md
+$ git diff --exit-code 3f98a2a9d8a5cba12c4f552d8b8db1d479c8e95c HEAD -- src tests pyproject.toml .github examples/demo_stats.py
+$ git status --short --branch
+## ec602-stats-complete
+$ git log -2 --format=%H %s
+90a63a0e5ef23675d0ccfe838ec6590b4aece6df Finalize EC602 report and review documentation
+3f98a2a9d8a5cba12c4f552d8b8db1d479c8e95c Count successful timeline operations from recorded events
+Exit code: 0

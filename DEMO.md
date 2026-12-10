@@ -1,23 +1,20 @@
-# EC602 Issue #33 demo
+# EC602 Final Demo
 
-From the installed project directory, run the demo and focused tests.
+The walkthrough uses the combined EC602 Track 1 branch. Follow the [README clone instructions](README.md#ec602-final-project-reproduction) or open the existing final checkout. Run these commands from its root in Bash or zsh on macOS.
 
 ```bash
-.venv/bin/python examples/demo_stats.py
-.venv/bin/python -m unittest discover -s tests -k stats -v
+export EC602_FINAL_REPO="$(pwd -P)"
+uv sync
+uv run python examples/demo_publish.py
+uv run python examples/demo_stats.py
+uv run python -m unittest discover -s tests -v
+bash presentation_demo/run_demo.sh check --after "$EC602_FINAL_REPO"
 ```
 
-The script runs the CLI with the project interpreter in a temporary workspace. It imports the synthetic Slack and Discord fixtures under the shared channel name `general`, uses the offline provider to distill one skill per thread, then repeats the Slack import and merges its existing skill. Each CLI command appears in the transcript. [Installation instructions](README.md#ec602-track-1-reproduction)
+Both example scripts use synthetic fixtures and temporary workspaces.
 
-## Five-minute walkthrough
+1. **Issue #23.** The publishing example generates a local skill and previews GitHub's default private visibility, explicit public visibility, and a ClawHub bundle. It also shows import help. The rehearsal additionally runs a mocked GitHub download and checks local bundle validation, registration, and duplicate rejection.
+2. **Issue #33.** The statistics example shows text and JSON output. Slack and Discord each have a `general` row. The example finishes with two current threads and two skills, plus three recorded ingestions and three recorded skill saves after a repeat ingestion and a merge. Both resulting skills pass validation.
+3. **Before and after.** The rehearsal checks the snapshot file hashes and runs the same feature assertions against the original and final versions. It also compares the early and final implementations with the cross-week re-ingestion regression. Missing functionality and the early timeline bug cause expected failures in the historical versions. The overall run should end with `REHEARSAL CHECK PASSED`.
 
-| Time | Show and explain |
-| --- | --- |
-| 0:00–0:45 | Start the script. The first stats call suggests ingesting an export. After both ingests, both sources and both `general` channels show one thread and zero skills. |
-| 0:45–1:30 | Show the first two skill saves, then the Slack re-ingest and merge. The merge updates the original skill to version 2. The current workspace still has two threads and two skills, and the table keeps `discord / general` and `slack / general` separate. |
-| 1:30–2:15 | Count 12 local ISO weeks, oldest first, including zero weeks. The demo records three ingestions and three successful skill saves. They usually fall in the same week and may span a local Monday boundary. Each saved thread counts once per successful import, including repeats, and every successful new skill or merge counts once. |
-| 2:15–3:00 | Show the combined JSON with its base fields, source mapping, ordered array of channel records, and week mapping. Read the text timeline's explanation that earlier ingestions may be missing. The validator checks both skills with zero errors. |
-| 3:00–4:00 | Run the focused tests. Show how they check separate operation counts across local weeks and preserve recorded skill saves when an older workspace has no ingestion events. |
-| 4:00–5:00 | Trace an import from `Store.add_thread()`, which commits the index row and its event together, to `Store.stats_timeline()`. Then show how `cmd_stats()` renders the breakdowns chosen by flags. [Store code](src/thread_to_skill/store.py) · [CLI code](src/thread_to_skill/cli.py) |
-
-Each presenter should be able to explain why channel identity uses both fields, how a successful repeated operation affects the timeline, and why a legacy week with zero recorded ingestions can still have had imports.
+The application demonstrations cover dry-run publication and mocked remote operations. Live skill publishing and downloading through GitHub and ClawHub remain unverified. [Rehearsal cases](presentation_demo/README.md) · [Verification results](FINALIZATION_REPORT.md)

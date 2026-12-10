@@ -1,0 +1,10 @@
+$ git diff --check 3a2f0c4432cad64e5aef700381d1753510520168 HEAD
+$ git diff --exit-code 3a2f0c4432cad64e5aef700381d1753510520168 HEAD -- pyproject.toml src/thread_to_skill/distill.py
+$ git status --short --branch
+## ec602-stats-complete
+$ git log -2 --format=%H:%s
+3f98a2a9d8a5cba12c4f552d8b8db1d479c8e95c:Count successful timeline operations from recorded events
+3a2f0c4432cad64e5aef700381d1753510520168:Fix empty stats output and qualify channel counts by source
+$ shasum -a 256 artifacts/EC602_ISSUE33_REVIEW.zip
+fa63480c9508d8cf3033f026a7b005d000360b8f225028b4598f10f53b9dda80  artifacts/EC602_ISSUE33_REVIEW.zip
+Exit code: 0

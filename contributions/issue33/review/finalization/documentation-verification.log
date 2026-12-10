@@ -1,0 +1,36 @@
+OK REPORT.md: DEMO.md
+OK REPORT.md: AI_LOG.md
+OK README.md: docs/assets/logo.svg
+OK README.md: #why
+OK README.md: #quickstart
+OK README.md: #ec602-track-1-reproduction
+OK README.md: #how-it-works
+OK README.md: #harness-support
+OK README.md: #the-self-improvement-loop
+OK README.md: #privacy
+OK README.md: #cli
+OK README.md: docs/index.md
+OK README.md: docs/assets/screenshot-ingest.png
+OK README.md: DEMO.md
+OK README.md: docs/cli.md#t2s-stats
+OK README.md: REPORT.md
+OK README.md: docs/assets/screenshot-skill.png
+OK README.md: docs/assets/architecture.svg
+OK README.md: docs/hooks.md
+OK README.md: docs/assets/self-improvement-loop.svg
+OK README.md: docs/cli.md
+OK README.md: docs/skill-format.md
+OK README.md: docs/how-it-works.md
+OK README.md: docs/architecture.md
+OK README.md: docs/hooks.md
+OK README.md: docs/skill-format.md
+OK README.md: docs/cli.md
+OK README.md: docs/faq.md
+OK README.md: CONTRIBUTING.md
+OK README.md: SECURITY.md
+OK README.md: CHANGELOG.md
+OK README.md: LICENSE
+Checked 32 local paths and headings in the three edited documents.
+REPORT.md length: 800 words including headings, commands, and links.
+Final report date, original validation date and implementation, exact contribution wording, and final archive reference verified.
+No stale finalization placeholders found.

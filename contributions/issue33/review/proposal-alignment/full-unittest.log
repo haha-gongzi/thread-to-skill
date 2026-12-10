@@ -1,0 +1,64 @@
+$ .venv/bin/python -m unittest discover -s tests -v
+test_detects_discord_json (test_adapters.AdapterTests.test_detects_discord_json) ... ok
+test_detects_jsonl (test_adapters.AdapterTests.test_detects_jsonl) ... ok
+test_detects_slack_export (test_adapters.AdapterTests.test_detects_slack_export) ... ok
+test_detects_whatsapp_text (test_adapters.AdapterTests.test_detects_whatsapp_text) ... ok
+test_loads_discord_thread (test_adapters.AdapterTests.test_loads_discord_thread) ... ok
+test_loads_jsonl_threads (test_adapters.AdapterTests.test_loads_jsonl_threads) ... ok
+test_loads_slack_thread (test_adapters.AdapterTests.test_loads_slack_thread) ... ok
+test_loads_whatsapp_thread (test_adapters.AdapterTests.test_loads_whatsapp_thread) ... ok
+test_missing_path_raises (test_adapters.AdapterTests.test_missing_path_raises) ... ok
+test_split_on_gap (test_adapters.AdapterTests.test_split_on_gap) ... ok
+test_doctor (test_cli.CLITests.test_doctor) ... ok
+test_duplicate_merge_increments_version (test_cli.CLITests.test_duplicate_merge_increments_version) ... ok
+test_duplicate_skip (test_cli.CLITests.test_duplicate_skip) ... ok
+test_end_to_end (test_cli.CLITests.test_end_to_end) ... ok
+test_hook_formats_are_valid_json (test_cli.CLITests.test_hook_formats_are_valid_json) ... ok
+test_hooks_accept_comma_separated_harnesses (test_cli.CLITests.test_hooks_accept_comma_separated_harnesses) ... ok
+test_hooks_dry_run (test_cli.CLITests.test_hooks_dry_run) ... ok
+test_hooks_preserve_existing_settings (test_cli.CLITests.test_hooks_preserve_existing_settings) ... ok
+test_ingest_redacts_and_indexes (test_cli.CLITests.test_ingest_redacts_and_indexes) ... ok
+test_init_creates_workspace (test_cli.CLITests.test_init_creates_workspace) ... ok
+test_init_is_idempotent_without_force (test_cli.CLITests.test_init_is_idempotent_without_force) ... ok
+test_install_project_scope (test_cli.CLITests.test_install_project_scope) ... ok
+test_stats_by_channel (test_cli.CLITests.test_stats_by_channel) ... ok
+test_stats_by_source (test_cli.CLITests.test_stats_by_source) ... ok
+test_stats_combined_flags (test_cli.CLITests.test_stats_combined_flags) ... ok
+test_stats_empty_workspace (test_cli.CLITests.test_stats_empty_workspace) ... ok
+test_stats_group_attribution_and_order (test_cli.CLITests.test_stats_group_attribution_and_order) ... ok
+test_stats_regression_empty_text_offers_ingest (test_cli.CLITests.test_stats_regression_empty_text_offers_ingest) ... ok
+test_stats_regression_same_channel_name_across_sources (test_cli.CLITests.test_stats_regression_same_channel_name_across_sources) ... ok
+test_stats_threads_without_skills (test_cli.CLITests.test_stats_threads_without_skills) ... ok
+test_stats_timeline (test_cli.CLITests.test_stats_timeline) ... ok
+test_unknown_thread_returns_error (test_cli.CLITests.test_unknown_thread_returns_error) ... ok
+test_category_is_engineering (test_distill.DistillTests.test_category_is_engineering) ... ok
+test_extracts_procedure_and_decisions (test_distill.DistillTests.test_extracts_procedure_and_decisions) ... ok
+test_generated_bundle_validates (test_distill.DistillTests.test_generated_bundle_validates) ... ok
+test_normalize_adds_description_and_clamps (test_distill.DistillTests.test_normalize_adds_description_and_clamps) ... ok
+test_tags_are_normalized (test_distill.DistillTests.test_tags_are_normalized) ... ok
+test_custom_pattern (test_redact.RedactTests.test_custom_pattern) ... ok
+test_is_idempotent (test_redact.RedactTests.test_is_idempotent) ... ok
+test_keeps_versions_and_dates (test_redact.RedactTests.test_keeps_versions_and_dates) ... ok
+test_redacts_private_ip_and_basic_auth_url (test_redact.RedactTests.test_redacts_private_ip_and_basic_auth_url) ... ok
+test_redacts_tokens_and_emails (test_redact.RedactTests.test_redacts_tokens_and_emails) ... ok
+test_batch_ingest_records_each_thread (test_stats_timeline.StatsTimelineTests.test_batch_ingest_records_each_thread) ... ok
+test_batch_write_failure_keeps_only_earlier_successful_ingest (test_stats_timeline.StatsTimelineTests.test_batch_write_failure_keeps_only_earlier_successful_ingest) ... ok
+test_ingest_commit_failure_rolls_back_thread_update_and_event (test_stats_timeline.StatsTimelineTests.test_ingest_commit_failure_rolls_back_thread_update_and_event) ... ok
+test_legacy_stats_keep_distilled_history_and_only_count_new_ingests (test_stats_timeline.StatsTimelineTests.test_legacy_stats_keep_distilled_history_and_only_count_new_ingests) ... ok
+test_reingest_and_redistill_count_each_successful_operation (test_stats_timeline.StatsTimelineTests.test_reingest_and_redistill_count_each_successful_operation) ... ok
+test_reingest_in_one_week_counts_twice_with_one_indexed_thread (test_stats_timeline.StatsTimelineTests.test_reingest_in_one_week_counts_twice_with_one_indexed_thread) ... ok
+test_timeline_counts_only_successful_skill_saves (test_stats_timeline.StatsTimelineTests.test_timeline_counts_only_successful_skill_saves) ... ok
+test_timeline_keeps_twelve_ordered_iso_weeks_and_zero_buckets (test_stats_timeline.StatsTimelineTests.test_timeline_keeps_twelve_ordered_iso_weeks_and_zero_buckets) ... ok
+test_utc_monday_rolls_over_only_at_local_monday (test_stats_timeline.StatsTimelineTests.test_utc_monday_rolls_over_only_at_local_monday) ... ok
+test_bad_name_and_missing_description (test_validate.ValidateTests.test_bad_name_and_missing_description) ... ok
+test_good_skill_has_no_errors (test_validate.ValidateTests.test_good_skill_has_no_errors) ... ok
+test_missing_skill_md (test_validate.ValidateTests.test_missing_skill_md) ... ok
+test_parse_frontmatter (test_validate.ValidateTests.test_parse_frontmatter) ... ok
+test_unredacted_secret_is_flagged (test_validate.ValidateTests.test_unredacted_secret_is_flagged) ... ok
+
+----------------------------------------------------------------------
+Ran 56 tests in 0.413s
+
+OK
+
+Exit code: 0

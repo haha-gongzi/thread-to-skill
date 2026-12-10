@@ -1,0 +1,26 @@
+$ .venv/bin/python -m unittest discover -s tests -k stats -v
+test_stats_by_channel (test_cli.CLITests.test_stats_by_channel) ... ok
+test_stats_by_source (test_cli.CLITests.test_stats_by_source) ... ok
+test_stats_combined_flags (test_cli.CLITests.test_stats_combined_flags) ... ok
+test_stats_empty_workspace (test_cli.CLITests.test_stats_empty_workspace) ... ok
+test_stats_group_attribution_and_order (test_cli.CLITests.test_stats_group_attribution_and_order) ... ok
+test_stats_regression_empty_text_offers_ingest (test_cli.CLITests.test_stats_regression_empty_text_offers_ingest) ... ok
+test_stats_regression_same_channel_name_across_sources (test_cli.CLITests.test_stats_regression_same_channel_name_across_sources) ... ok
+test_stats_threads_without_skills (test_cli.CLITests.test_stats_threads_without_skills) ... ok
+test_stats_timeline (test_cli.CLITests.test_stats_timeline) ... ok
+test_batch_ingest_records_each_thread (test_stats_timeline.StatsTimelineTests.test_batch_ingest_records_each_thread) ... ok
+test_batch_write_failure_keeps_only_earlier_successful_ingest (test_stats_timeline.StatsTimelineTests.test_batch_write_failure_keeps_only_earlier_successful_ingest) ... ok
+test_ingest_commit_failure_rolls_back_thread_update_and_event (test_stats_timeline.StatsTimelineTests.test_ingest_commit_failure_rolls_back_thread_update_and_event) ... ok
+test_legacy_stats_keep_distilled_history_and_only_count_new_ingests (test_stats_timeline.StatsTimelineTests.test_legacy_stats_keep_distilled_history_and_only_count_new_ingests) ... ok
+test_reingest_and_redistill_count_each_successful_operation (test_stats_timeline.StatsTimelineTests.test_reingest_and_redistill_count_each_successful_operation) ... ok
+test_reingest_in_one_week_counts_twice_with_one_indexed_thread (test_stats_timeline.StatsTimelineTests.test_reingest_in_one_week_counts_twice_with_one_indexed_thread) ... ok
+test_timeline_counts_only_successful_skill_saves (test_stats_timeline.StatsTimelineTests.test_timeline_counts_only_successful_skill_saves) ... ok
+test_timeline_keeps_twelve_ordered_iso_weeks_and_zero_buckets (test_stats_timeline.StatsTimelineTests.test_timeline_keeps_twelve_ordered_iso_weeks_and_zero_buckets) ... ok
+test_utc_monday_rolls_over_only_at_local_monday (test_stats_timeline.StatsTimelineTests.test_utc_monday_rolls_over_only_at_local_monday) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.267s
+
+OK
+
+Exit code: 0

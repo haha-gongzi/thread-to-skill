@@ -1,0 +1,250 @@
+
+$ /opt/pyvenv/bin/python -m thread_to_skill --home /tmp/ec602-stats-nmbnh447/workspace init --provider offline
+initialized /tmp/ec602-stats-nmbnh447/workspace
+  skills  /tmp/ec602-stats-nmbnh447/workspace/skills
+  threads /tmp/ec602-stats-nmbnh447/workspace/threads
+  index   /tmp/ec602-stats-nmbnh447/workspace/index.db
+  provider offline · redaction on
+
+Next: `t2s ingest ./path/to/export` then `t2s distill latest`.
+
+Empty workspace
+
+$ /opt/pyvenv/bin/python -m thread_to_skill --home /tmp/ec602-stats-nmbnh447/workspace stats --by-source --by-channel --timeline
+Workspace is empty. Run `t2s ingest <path>` to import threads.
+
+$ /opt/pyvenv/bin/python -m thread_to_skill --home /tmp/ec602-stats-nmbnh447/workspace ingest /mnt/data/EC602_TEAM_PROJECT/tests/fixtures/slack-export --channel general --json
+[
+  {
+    "id": "4cab230a0e4f",
+    "source": "slack",
+    "channel": "general",
+    "title": "Our checkout integration tests fail about 1 in 5 runs on CI. They pass locally. ",
+    "messages": 10,
+    "participants": 3,
+    "started_at": "2026-10-31T09:46:40Z",
+    "redactions": "1 email, 1 github_token"
+  }
+]
+
+$ /opt/pyvenv/bin/python -m thread_to_skill --home /tmp/ec602-stats-nmbnh447/workspace ingest /mnt/data/EC602_TEAM_PROJECT/tests/fixtures/discord/incidents.json --channel general --json
+[
+  {
+    "id": "f6d20c360d63",
+    "source": "discord",
+    "channel": "general",
+    "title": "Checkout is returning 500s in prod right after the 14:20 deploy. The error is re",
+    "messages": 7,
+    "participants": 3,
+    "started_at": "2026-10-30T04:20:00+00:00",
+    "redactions": "no sensitive data detected"
+  }
+]
+
+Threads before distillation
+
+$ /opt/pyvenv/bin/python -m thread_to_skill --home /tmp/ec602-stats-nmbnh447/workspace stats --by-source --by-channel
+Workspace /tmp/ec602-stats-nmbnh447/workspace
+  threads 2 · skills 0
+
+By source
+SOURCE   THREADS  SKILLS
+───────  ───────  ──────
+slack    1        0
+discord  1        0
+
+By channel
+SOURCE   CHANNEL  THREADS  SKILLS
+───────  ───────  ───────  ──────
+discord  general  1        0
+slack    general  1        0
+
+Recent events
+  2026-12-07T06:10:45Z  ingested
+  2026-12-07T06:10:44Z  ingested
+
+$ /opt/pyvenv/bin/python -m thread_to_skill --home /tmp/ec602-stats-nmbnh447/workspace distill 4cab230a0e4f --provider offline
+created checkout-integration-tests-fail v1
+  title      Checkout integration tests fail about 1 in 5 runs on CI
+  category   engineering/testing (Testing)
+  tags       checkout, integration, tests, fail, retry, schema, idempotency, key
+  confidence 0.65
+  sources    4cab230a0e4f
+  path       /tmp/ec602-stats-nmbnh447/workspace/skills/checkout-integration-tests-fail
+Install with `t2s install <slug> --harness all`.
+
+$ /opt/pyvenv/bin/python -m thread_to_skill --home /tmp/ec602-stats-nmbnh447/workspace distill f6d20c360d63 --provider offline
+created checkout-500s-prod-deploy v1
+  title      Checkout is returning 500s in prod right after the 14:20 deploy
+  category   operations/incidents (Incident Response)
+  tags       checkout, returning, prod, deploy, migration, app, image, tag
+  confidence 0.61
+  sources    f6d20c360d63
+  path       /tmp/ec602-stats-nmbnh447/workspace/skills/checkout-500s-prod-deploy
+Install with `t2s install <slug> --harness all`.
+
+Repeat the Slack import and merge its existing skill
+
+$ /opt/pyvenv/bin/python -m thread_to_skill --home /tmp/ec602-stats-nmbnh447/workspace ingest /mnt/data/EC602_TEAM_PROJECT/tests/fixtures/slack-export --channel general
+THREAD        SOURCE  CHANNEL  MSGS  TITLE
+────────────  ──────  ───────  ────  ────────────────────────────────────────────────
+4cab230a0e4f  slack   general  10    Our checkout integration tests fail about 1 in …
+
+ingested 1 thread(s) · 10 messages
+redaction: 1 email, 1 github_token
+Indexed in /tmp/ec602-stats-nmbnh447/workspace/index.db
+
+$ /opt/pyvenv/bin/python -m thread_to_skill --home /tmp/ec602-stats-nmbnh447/workspace distill 4cab230a0e4f --provider offline --on-duplicate merge
+created checkout-integration-tests-fail v2
+  title      Checkout integration tests fail about 1 in 5 runs on CI
+  category   engineering/testing (Testing)
+  tags       checkout, integration, tests, fail, retry, schema, idempotency, key
+  confidence 0.65
+  sources    4cab230a0e4f
+  path       /tmp/ec602-stats-nmbnh447/workspace/skills/checkout-integration-tests-fail
+Install with `t2s install <slug> --harness all`.
+
+Workspace after re-ingestion and merge
+
+$ /opt/pyvenv/bin/python -m thread_to_skill --home /tmp/ec602-stats-nmbnh447/workspace stats --by-source --by-channel --timeline
+Workspace /tmp/ec602-stats-nmbnh447/workspace
+  threads 2 · skills 2
+  status  active=2
+
+By category
+CATEGORY              LABEL              SKILLS
+────────────────────  ─────────────────  ──────
+engineering/testing   Testing            1
+operations/incidents  Incident Response  1
+
+By source
+SOURCE   THREADS  SKILLS
+───────  ───────  ──────
+slack    1        1
+discord  1        1
+
+By channel
+SOURCE   CHANNEL  THREADS  SKILLS
+───────  ───────  ───────  ──────
+discord  general  1        1
+slack    general  1        1
+
+Timeline
+WEEK      INGESTED  DISTILLED
+────────  ────────  ─────────
+2026-W39  0         0
+2026-W40  0         0
+2026-W41  0         0
+2026-W42  0         0
+2026-W43  0         0
+2026-W44  0         0
+2026-W45  0         0
+2026-W46  0         0
+2026-W47  0         0
+2026-W48  0         0
+2026-W49  0         0
+2026-W50  3         3
+Timeline counts recorded events only. Earlier ingestions may be missing.
+
+Recent events
+  2026-12-07T06:10:48Z  distilled · checkout-integration-tests-fail
+  2026-12-07T06:10:48Z  ingested
+  2026-12-07T06:10:47Z  distilled · checkout-500s-prod-deploy
+  2026-12-07T06:10:46Z  distilled · checkout-integration-tests-fail
+  2026-12-07T06:10:45Z  ingested
+  2026-12-07T06:10:44Z  ingested
+
+$ /opt/pyvenv/bin/python -m thread_to_skill --home /tmp/ec602-stats-nmbnh447/workspace stats --by-source --by-channel --timeline --json
+{
+  "threads": 2,
+  "skills": 2,
+  "by_status": {
+    "active": 2
+  },
+  "by_category": {
+    "engineering/testing": 1,
+    "operations/incidents": 1
+  },
+  "by_source": {
+    "slack": {
+      "threads": 1,
+      "skills": 1
+    },
+    "discord": {
+      "threads": 1,
+      "skills": 1
+    }
+  },
+  "by_channel": [
+    {
+      "source": "discord",
+      "channel": "general",
+      "threads": 1,
+      "skills": 1
+    },
+    {
+      "source": "slack",
+      "channel": "general",
+      "threads": 1,
+      "skills": 1
+    }
+  ],
+  "timeline": {
+    "2026-W39": {
+      "ingested": 0,
+      "distilled": 0
+    },
+    "2026-W40": {
+      "ingested": 0,
+      "distilled": 0
+    },
+    "2026-W41": {
+      "ingested": 0,
+      "distilled": 0
+    },
+    "2026-W42": {
+      "ingested": 0,
+      "distilled": 0
+    },
+    "2026-W43": {
+      "ingested": 0,
+      "distilled": 0
+    },
+    "2026-W44": {
+      "ingested": 0,
+      "distilled": 0
+    },
+    "2026-W45": {
+      "ingested": 0,
+      "distilled": 0
+    },
+    "2026-W46": {
+      "ingested": 0,
+      "distilled": 0
+    },
+    "2026-W47": {
+      "ingested": 0,
+      "distilled": 0
+    },
+    "2026-W48": {
+      "ingested": 0,
+      "distilled": 0
+    },
+    "2026-W49": {
+      "ingested": 0,
+      "distilled": 0
+    },
+    "2026-W50": {
+      "ingested": 3,
+      "distilled": 3
+    }
+  }
+}
+
+Workspace totals: 2 threads, 2 skills. Timeline totals: 3 ingestions, 3 successful skill saves.
+
+$ /opt/pyvenv/bin/python -m thread_to_skill --home /tmp/ec602-stats-nmbnh447/workspace validate --all
+ok      checkout-integration-tests-fail: valid Agent Skill
+ok      checkout-500s-prod-deploy: valid Agent Skill
+
+2 skill(s) checked · 0 error(s)

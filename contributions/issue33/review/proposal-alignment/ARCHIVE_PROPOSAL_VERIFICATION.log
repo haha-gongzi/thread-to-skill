@@ -1,0 +1,514 @@
+Verification started: 2026-12-02T22:46:34+00:00
+
+$ unzip -t /Users/metis/Projects/ec602-final/artifacts/EC602_ISSUE33_PROPOSAL_REVIEW.zip
+Archive:  /Users/metis/Projects/ec602-final/artifacts/EC602_ISSUE33_PROPOSAL_REVIEW.zip
+3f98a2a9d8a5cba12c4f552d8b8db1d479c8e95c
+    testing: thread-to-skill/         OK
+    testing: thread-to-skill/.editorconfig   OK
+    testing: thread-to-skill/.github/   OK
+    testing: thread-to-skill/.github/ISSUE_TEMPLATE/   OK
+    testing: thread-to-skill/.github/ISSUE_TEMPLATE/bug_report.md   OK
+    testing: thread-to-skill/.github/ISSUE_TEMPLATE/feature_request.md   OK
+    testing: thread-to-skill/.github/PULL_REQUEST_TEMPLATE.md   OK
+    testing: thread-to-skill/.github/dependabot.yml   OK
+    testing: thread-to-skill/.github/workflows/   OK
+    testing: thread-to-skill/.github/workflows/ci.yml   OK
+    testing: thread-to-skill/.gitignore   OK
+    testing: thread-to-skill/AI_LOG.md   OK
+    testing: thread-to-skill/CHANGELOG.md   OK
+    testing: thread-to-skill/CODE_OF_CONDUCT.md   OK
+    testing: thread-to-skill/CONTRIBUTING.md   OK
+    testing: thread-to-skill/DEMO.md   OK
+    testing: thread-to-skill/LICENSE   OK
+    testing: thread-to-skill/README.md   OK
+    testing: thread-to-skill/REPORT.md   OK
+    testing: thread-to-skill/SECURITY.md   OK
+    testing: thread-to-skill/SKILL.md   OK
+    testing: thread-to-skill/docs/    OK
+    testing: thread-to-skill/docs/architecture.md   OK
+    testing: thread-to-skill/docs/assets/   OK
+    testing: thread-to-skill/docs/assets/architecture.svg   OK
+    testing: thread-to-skill/docs/assets/logo-mark.svg   OK
+    testing: thread-to-skill/docs/assets/logo.svg   OK
+    testing: thread-to-skill/docs/assets/screenshot-ingest.png   OK
+    testing: thread-to-skill/docs/assets/screenshot-list.png   OK
+    testing: thread-to-skill/docs/assets/screenshot-skill.png   OK
+    testing: thread-to-skill/docs/assets/screenshot-suggest.png   OK
+    testing: thread-to-skill/docs/assets/self-improvement-loop.svg   OK
+    testing: thread-to-skill/docs/assets/social-preview.png   OK
+    testing: thread-to-skill/docs/cli.md   OK
+    testing: thread-to-skill/docs/faq.md   OK
+    testing: thread-to-skill/docs/hooks.md   OK
+    testing: thread-to-skill/docs/how-it-works.md   OK
+    testing: thread-to-skill/docs/index.md   OK
+    testing: thread-to-skill/docs/skill-format.md   OK
+    testing: thread-to-skill/examples/   OK
+    testing: thread-to-skill/examples/demo-output/   OK
+    testing: thread-to-skill/examples/demo-output/01-init.txt   OK
+    testing: thread-to-skill/examples/demo-output/02-ingest.txt   OK
+    testing: thread-to-skill/examples/demo-output/03-list.txt   OK
+    testing: thread-to-skill/examples/demo-output/04-suggest.txt   OK
+    testing: thread-to-skill/examples/demo-output/05-validate.txt   OK
+    testing: thread-to-skill/examples/demo-output/06-install.txt   OK
+    testing: thread-to-skill/examples/demo-output/07-hooks.txt   OK
+    testing: thread-to-skill/examples/demo-output/README.md   OK
+    testing: thread-to-skill/examples/demo-output/skill-example.md   OK
+    testing: thread-to-skill/examples/demo.ps1   OK
+    testing: thread-to-skill/examples/demo.sh   OK
+    testing: thread-to-skill/examples/demo_stats.py   OK
+    testing: thread-to-skill/pyproject.toml   OK
+    testing: thread-to-skill/scripts/   OK
+    testing: thread-to-skill/scripts/make_assets.py   OK
+    testing: thread-to-skill/src/     OK
+    testing: thread-to-skill/src/thread_to_skill/   OK
+    testing: thread-to-skill/src/thread_to_skill/__init__.py   OK
+    testing: thread-to-skill/src/thread_to_skill/__main__.py   OK
+    testing: thread-to-skill/src/thread_to_skill/adapters/   OK
+    testing: thread-to-skill/src/thread_to_skill/adapters/__init__.py   OK
+    testing: thread-to-skill/src/thread_to_skill/adapters/common.py   OK
+    testing: thread-to-skill/src/thread_to_skill/adapters/discord.py   OK
+    testing: thread-to-skill/src/thread_to_skill/adapters/generic.py   OK
+    testing: thread-to-skill/src/thread_to_skill/adapters/loader.py   OK
+    testing: thread-to-skill/src/thread_to_skill/adapters/slack.py   OK
+    testing: thread-to-skill/src/thread_to_skill/adapters/whatsapp.py   OK
+    testing: thread-to-skill/src/thread_to_skill/cli.py   OK
+    testing: thread-to-skill/src/thread_to_skill/config.py   OK
+    testing: thread-to-skill/src/thread_to_skill/distill.py   OK
+    testing: thread-to-skill/src/thread_to_skill/feedback.py   OK
+    testing: thread-to-skill/src/thread_to_skill/hooks.py   OK
+    testing: thread-to-skill/src/thread_to_skill/install.py   OK
+    testing: thread-to-skill/src/thread_to_skill/models.py   OK
+    testing: thread-to-skill/src/thread_to_skill/offline.py   OK
+    testing: thread-to-skill/src/thread_to_skill/providers.py   OK
+    testing: thread-to-skill/src/thread_to_skill/py.typed   OK
+    testing: thread-to-skill/src/thread_to_skill/redact.py   OK
+    testing: thread-to-skill/src/thread_to_skill/render.py   OK
+    testing: thread-to-skill/src/thread_to_skill/search.py   OK
+    testing: thread-to-skill/src/thread_to_skill/store.py   OK
+    testing: thread-to-skill/src/thread_to_skill/taxonomy.py   OK
+    testing: thread-to-skill/src/thread_to_skill/util.py   OK
+    testing: thread-to-skill/src/thread_to_skill/validate.py   OK
+    testing: thread-to-skill/tests/   OK
+    testing: thread-to-skill/tests/fixtures/   OK
+    testing: thread-to-skill/tests/fixtures/README.md   OK
+    testing: thread-to-skill/tests/fixtures/discord/   OK
+    testing: thread-to-skill/tests/fixtures/discord/incidents.json   OK
+    testing: thread-to-skill/tests/fixtures/generic/   OK
+    testing: thread-to-skill/tests/fixtures/generic/threads.jsonl   OK
+    testing: thread-to-skill/tests/fixtures/slack-export/   OK
+    testing: thread-to-skill/tests/fixtures/slack-export/channels.json   OK
+    testing: thread-to-skill/tests/fixtures/slack-export/engineering/   OK
+    testing: thread-to-skill/tests/fixtures/slack-export/engineering/2026-10-30.json   OK
+    testing: thread-to-skill/tests/fixtures/slack-export/users.json   OK
+    testing: thread-to-skill/tests/fixtures/whatsapp/   OK
+    testing: thread-to-skill/tests/fixtures/whatsapp/release-checklist.txt   OK
+    testing: thread-to-skill/tests/test_adapters.py   OK
+    testing: thread-to-skill/tests/test_cli.py   OK
+    testing: thread-to-skill/tests/test_distill.py   OK
+    testing: thread-to-skill/tests/test_redact.py   OK
+    testing: thread-to-skill/tests/test_stats_timeline.py   OK
+    testing: thread-to-skill/tests/test_validate.py   OK
+    testing: review/proposal-alignment/PROPOSAL_ALIGNMENT_REPORT.md   OK
+    testing: review/proposal-alignment/environment.log   OK
+    testing: review/proposal-alignment/baseline-unittest.log   OK
+    testing: review/proposal-alignment/red-tests.patch   OK
+    testing: review/proposal-alignment/red-unittest.log   OK
+    testing: review/proposal-alignment/red-replay.log   OK
+    testing: review/proposal-alignment/green-regression.log   OK
+    testing: review/proposal-alignment/timeline-unittest.log   OK
+    testing: review/proposal-alignment/stats-unittest.log   OK
+    testing: review/proposal-alignment/full-unittest.log   OK
+    testing: review/proposal-alignment/timeline-alternate-tz.log   OK
+    testing: review/proposal-alignment/compileall.log   OK
+    testing: review/proposal-alignment/offline-demo.log   OK
+    testing: review/proposal-alignment/changes-from-start.patch   OK
+    testing: review/proposal-alignment/git-review.log   OK
+No errors detected in compressed data of /Users/metis/Projects/ec602-final/artifacts/EC602_ISSUE33_PROPOSAL_REVIEW.zip.
+Exit code: 0
+
+$ unzip -q /Users/metis/Projects/ec602-final/artifacts/EC602_ISSUE33_PROPOSAL_REVIEW.zip
+Exit code: 0
+Fresh extracted source: /private/var/folders/jz/fcc6mvxs5qn4r58gctcyd2d40000gn/T/ec602-proposal-verify-yp3q52bn/thread-to-skill
+
+$ uv venv --python 3.14 .venv
+Using CPython 3.14.10
+Creating virtual environment at: .venv
+Activate with: source .venv/bin/activate
+Exit code: 0
+
+$ uv pip install --python .venv/bin/python .
+Resolved 1 package in 0.45ms
+   Building thread-to-skill @ file:///private/var/folders/jz/fcc6mvxs5qn4r58gctcyd2d40000gn/T/ec602-proposal-verify-yp3q52bn/thread-to-skill
+      Built thread-to-skill @ file:///private/var/folders/jz/fcc6mvxs5qn4r58gctcyd2d40000gn/T/ec602-proposal-verify-yp3q52bn/thread-to-skill
+Prepared 1 package in 1.98s
+Installed 1 package in 1ms
+ + thread-to-skill==0.1.0 (from file:///private/var/folders/jz/fcc6mvxs5qn4r58gctcyd2d40000gn/T/ec602-proposal-verify-yp3q52bn/thread-to-skill)
+Exit code: 0
+
+$ .venv/bin/python -VV
+Python 3.14.10 (main, Dec  1 2026, 15:46:37) [Clang 23.1.3 ]
+Exit code: 0
+
+$ .venv/bin/python -I -c '
+import json
+import sys
+import sysconfig
+from importlib.metadata import distribution
+from pathlib import Path
+from urllib.parse import urlsplit
+from urllib.request import url2pathname
+
+import thread_to_skill
+from thread_to_skill import cli, store
+
+source = Path.cwd().resolve()
+site_packages = Path(sysconfig.get_path("purelib")).resolve()
+assert Path(sys.prefix).resolve() == source / ".venv"
+assert site_packages.is_relative_to(source / ".venv")
+direct_url = json.loads(distribution("thread-to-skill").read_text("direct_url.json"))
+origin = urlsplit(direct_url["url"])
+assert origin.scheme == "file"
+assert Path(url2pathname(origin.path)).resolve() == source
+assert not direct_url.get("dir_info", {}).get("editable", False)
+print(f"Interpreter: {sys.executable}")
+print(f"Non-editable install source: {direct_url['"'"'url'"'"']}")
+for module in (thread_to_skill, cli, store):
+    module_path = Path(module.__file__).resolve()
+    assert module_path.is_relative_to(site_packages)
+    source_path = source / "src" / module_path.relative_to(site_packages)
+    assert module_path.read_bytes() == source_path.read_bytes()
+    print(f"Verified installed module: {module_path}")
+'
+Interpreter: /private/var/folders/jz/fcc6mvxs5qn4r58gctcyd2d40000gn/T/ec602-proposal-verify-yp3q52bn/thread-to-skill/.venv/bin/python
+Non-editable install source: file:///private/var/folders/jz/fcc6mvxs5qn4r58gctcyd2d40000gn/T/ec602-proposal-verify-yp3q52bn/thread-to-skill
+Verified installed module: /private/var/folders/jz/fcc6mvxs5qn4r58gctcyd2d40000gn/T/ec602-proposal-verify-yp3q52bn/thread-to-skill/.venv/lib/python3.14/site-packages/thread_to_skill/__init__.py
+Verified installed module: /private/var/folders/jz/fcc6mvxs5qn4r58gctcyd2d40000gn/T/ec602-proposal-verify-yp3q52bn/thread-to-skill/.venv/lib/python3.14/site-packages/thread_to_skill/cli.py
+Verified installed module: /private/var/folders/jz/fcc6mvxs5qn4r58gctcyd2d40000gn/T/ec602-proposal-verify-yp3q52bn/thread-to-skill/.venv/lib/python3.14/site-packages/thread_to_skill/store.py
+Exit code: 0
+
+$ .venv/bin/python -m unittest discover -s tests -v
+test_detects_discord_json (test_adapters.AdapterTests.test_detects_discord_json) ... ok
+test_detects_jsonl (test_adapters.AdapterTests.test_detects_jsonl) ... ok
+test_detects_slack_export (test_adapters.AdapterTests.test_detects_slack_export) ... ok
+test_detects_whatsapp_text (test_adapters.AdapterTests.test_detects_whatsapp_text) ... ok
+test_loads_discord_thread (test_adapters.AdapterTests.test_loads_discord_thread) ... ok
+test_loads_jsonl_threads (test_adapters.AdapterTests.test_loads_jsonl_threads) ... ok
+test_loads_slack_thread (test_adapters.AdapterTests.test_loads_slack_thread) ... ok
+test_loads_whatsapp_thread (test_adapters.AdapterTests.test_loads_whatsapp_thread) ... ok
+test_missing_path_raises (test_adapters.AdapterTests.test_missing_path_raises) ... ok
+test_split_on_gap (test_adapters.AdapterTests.test_split_on_gap) ... ok
+test_doctor (test_cli.CLITests.test_doctor) ... ok
+test_duplicate_merge_increments_version (test_cli.CLITests.test_duplicate_merge_increments_version) ... ok
+test_duplicate_skip (test_cli.CLITests.test_duplicate_skip) ... ok
+test_end_to_end (test_cli.CLITests.test_end_to_end) ... ok
+test_hook_formats_are_valid_json (test_cli.CLITests.test_hook_formats_are_valid_json) ... ok
+test_hooks_accept_comma_separated_harnesses (test_cli.CLITests.test_hooks_accept_comma_separated_harnesses) ... ok
+test_hooks_dry_run (test_cli.CLITests.test_hooks_dry_run) ... ok
+test_hooks_preserve_existing_settings (test_cli.CLITests.test_hooks_preserve_existing_settings) ... ok
+test_ingest_redacts_and_indexes (test_cli.CLITests.test_ingest_redacts_and_indexes) ... ok
+test_init_creates_workspace (test_cli.CLITests.test_init_creates_workspace) ... ok
+test_init_is_idempotent_without_force (test_cli.CLITests.test_init_is_idempotent_without_force) ... ok
+test_install_project_scope (test_cli.CLITests.test_install_project_scope) ... ok
+test_stats_by_channel (test_cli.CLITests.test_stats_by_channel) ... ok
+test_stats_by_source (test_cli.CLITests.test_stats_by_source) ... ok
+test_stats_combined_flags (test_cli.CLITests.test_stats_combined_flags) ... ok
+test_stats_empty_workspace (test_cli.CLITests.test_stats_empty_workspace) ... ok
+test_stats_group_attribution_and_order (test_cli.CLITests.test_stats_group_attribution_and_order) ... ok
+test_stats_regression_empty_text_offers_ingest (test_cli.CLITests.test_stats_regression_empty_text_offers_ingest) ... ok
+test_stats_regression_same_channel_name_across_sources (test_cli.CLITests.test_stats_regression_same_channel_name_across_sources) ... ok
+test_stats_threads_without_skills (test_cli.CLITests.test_stats_threads_without_skills) ... ok
+test_stats_timeline (test_cli.CLITests.test_stats_timeline) ... ok
+test_unknown_thread_returns_error (test_cli.CLITests.test_unknown_thread_returns_error) ... ok
+test_category_is_engineering (test_distill.DistillTests.test_category_is_engineering) ... ok
+test_extracts_procedure_and_decisions (test_distill.DistillTests.test_extracts_procedure_and_decisions) ... ok
+test_generated_bundle_validates (test_distill.DistillTests.test_generated_bundle_validates) ... ok
+test_normalize_adds_description_and_clamps (test_distill.DistillTests.test_normalize_adds_description_and_clamps) ... ok
+test_tags_are_normalized (test_distill.DistillTests.test_tags_are_normalized) ... ok
+test_custom_pattern (test_redact.RedactTests.test_custom_pattern) ... ok
+test_is_idempotent (test_redact.RedactTests.test_is_idempotent) ... ok
+test_keeps_versions_and_dates (test_redact.RedactTests.test_keeps_versions_and_dates) ... ok
+test_redacts_private_ip_and_basic_auth_url (test_redact.RedactTests.test_redacts_private_ip_and_basic_auth_url) ... ok
+test_redacts_tokens_and_emails (test_redact.RedactTests.test_redacts_tokens_and_emails) ... ok
+test_batch_ingest_records_each_thread (test_stats_timeline.StatsTimelineTests.test_batch_ingest_records_each_thread) ... ok
+test_batch_write_failure_keeps_only_earlier_successful_ingest (test_stats_timeline.StatsTimelineTests.test_batch_write_failure_keeps_only_earlier_successful_ingest) ... ok
+test_ingest_commit_failure_rolls_back_thread_update_and_event (test_stats_timeline.StatsTimelineTests.test_ingest_commit_failure_rolls_back_thread_update_and_event) ... ok
+test_legacy_stats_keep_distilled_history_and_only_count_new_ingests (test_stats_timeline.StatsTimelineTests.test_legacy_stats_keep_distilled_history_and_only_count_new_ingests) ... ok
+test_reingest_and_redistill_count_each_successful_operation (test_stats_timeline.StatsTimelineTests.test_reingest_and_redistill_count_each_successful_operation) ... ok
+test_reingest_in_one_week_counts_twice_with_one_indexed_thread (test_stats_timeline.StatsTimelineTests.test_reingest_in_one_week_counts_twice_with_one_indexed_thread) ... ok
+test_timeline_counts_only_successful_skill_saves (test_stats_timeline.StatsTimelineTests.test_timeline_counts_only_successful_skill_saves) ... ok
+test_timeline_keeps_twelve_ordered_iso_weeks_and_zero_buckets (test_stats_timeline.StatsTimelineTests.test_timeline_keeps_twelve_ordered_iso_weeks_and_zero_buckets) ... ok
+test_utc_monday_rolls_over_only_at_local_monday (test_stats_timeline.StatsTimelineTests.test_utc_monday_rolls_over_only_at_local_monday) ... ok
+test_bad_name_and_missing_description (test_validate.ValidateTests.test_bad_name_and_missing_description) ... ok
+test_good_skill_has_no_errors (test_validate.ValidateTests.test_good_skill_has_no_errors) ... ok
+test_missing_skill_md (test_validate.ValidateTests.test_missing_skill_md) ... ok
+test_parse_frontmatter (test_validate.ValidateTests.test_parse_frontmatter) ... ok
+test_unredacted_secret_is_flagged (test_validate.ValidateTests.test_unredacted_secret_is_flagged) ... ok
+
+----------------------------------------------------------------------
+Ran 56 tests in 0.344s
+
+OK
+Exit code: 0
+
+$ .venv/bin/python -m compileall -q src
+Exit code: 0
+
+$ .venv/bin/python examples/demo_stats.py
+
+$ /private/var/folders/jz/fcc6mvxs5qn4r58gctcyd2d40000gn/T/ec602-proposal-verify-yp3q52bn/thread-to-skill/.venv/bin/python -m thread_to_skill --home /var/folders/jz/fcc6mvxs5qn4r58gctcyd2d40000gn/T/ec602-stats-fyrjg2lc/workspace init --provider offline
+initialized /private/var/folders/jz/fcc6mvxs5qn4r58gctcyd2d40000gn/T/ec602-stats-fyrjg2lc/workspace
+  skills  /private/var/folders/jz/fcc6mvxs5qn4r58gctcyd2d40000gn/T/ec602-stats-fyrjg2lc/workspace/skills
+  threads /private/var/folders/jz/fcc6mvxs5qn4r58gctcyd2d40000gn/T/ec602-stats-fyrjg2lc/workspace/threads
+  index   /private/var/folders/jz/fcc6mvxs5qn4r58gctcyd2d40000gn/T/ec602-stats-fyrjg2lc/workspace/index.db
+  provider offline · redaction on
+
+Next: `t2s ingest ./path/to/export` then `t2s distill latest`.
+
+Empty workspace
+
+$ /private/var/folders/jz/fcc6mvxs5qn4r58gctcyd2d40000gn/T/ec602-proposal-verify-yp3q52bn/thread-to-skill/.venv/bin/python -m thread_to_skill --home /var/folders/jz/fcc6mvxs5qn4r58gctcyd2d40000gn/T/ec602-stats-fyrjg2lc/workspace stats --by-source --by-channel --timeline
+Workspace is empty. Run `t2s ingest <path>` to import threads.
+
+$ /private/var/folders/jz/fcc6mvxs5qn4r58gctcyd2d40000gn/T/ec602-proposal-verify-yp3q52bn/thread-to-skill/.venv/bin/python -m thread_to_skill --home /var/folders/jz/fcc6mvxs5qn4r58gctcyd2d40000gn/T/ec602-stats-fyrjg2lc/workspace ingest /private/var/folders/jz/fcc6mvxs5qn4r58gctcyd2d40000gn/T/ec602-proposal-verify-yp3q52bn/thread-to-skill/tests/fixtures/slack-export --channel general --json
+[
+  {
+    "id": "4cab230a0e4f",
+    "source": "slack",
+    "channel": "general",
+    "title": "Our checkout integration tests fail about 1 in 5 runs on CI. They pass locally. ",
+    "messages": 10,
+    "participants": 3,
+    "started_at": "2026-10-31T09:46:40Z",
+    "redactions": "1 email, 1 github_token"
+  }
+]
+
+$ /private/var/folders/jz/fcc6mvxs5qn4r58gctcyd2d40000gn/T/ec602-proposal-verify-yp3q52bn/thread-to-skill/.venv/bin/python -m thread_to_skill --home /var/folders/jz/fcc6mvxs5qn4r58gctcyd2d40000gn/T/ec602-stats-fyrjg2lc/workspace ingest /private/var/folders/jz/fcc6mvxs5qn4r58gctcyd2d40000gn/T/ec602-proposal-verify-yp3q52bn/thread-to-skill/tests/fixtures/discord/incidents.json --channel general --json
+[
+  {
+    "id": "f6d20c360d63",
+    "source": "discord",
+    "channel": "general",
+    "title": "Checkout is returning 500s in prod right after the 14:20 deploy. The error is re",
+    "messages": 7,
+    "participants": 3,
+    "started_at": "2026-10-30T04:20:00+00:00",
+    "redactions": "no sensitive data detected"
+  }
+]
+
+Threads before distillation
+
+$ /private/var/folders/jz/fcc6mvxs5qn4r58gctcyd2d40000gn/T/ec602-proposal-verify-yp3q52bn/thread-to-skill/.venv/bin/python -m thread_to_skill --home /var/folders/jz/fcc6mvxs5qn4r58gctcyd2d40000gn/T/ec602-stats-fyrjg2lc/workspace stats --by-source --by-channel
+Workspace /private/var/folders/jz/fcc6mvxs5qn4r58gctcyd2d40000gn/T/ec602-stats-fyrjg2lc/workspace
+  threads 2 · skills 0
+
+By source
+SOURCE   THREADS  SKILLS
+───────  ───────  ──────
+slack    1        0
+discord  1        0
+
+By channel
+SOURCE   CHANNEL  THREADS  SKILLS
+───────  ───────  ───────  ──────
+discord  general  1        0
+slack    general  1        0
+
+Recent events
+  2026-12-02T22:46:37Z  ingested
+  2026-12-02T22:46:37Z  ingested
+
+$ /private/var/folders/jz/fcc6mvxs5qn4r58gctcyd2d40000gn/T/ec602-proposal-verify-yp3q52bn/thread-to-skill/.venv/bin/python -m thread_to_skill --home /var/folders/jz/fcc6mvxs5qn4r58gctcyd2d40000gn/T/ec602-stats-fyrjg2lc/workspace distill 4cab230a0e4f --provider offline
+created checkout-integration-tests-fail v1
+  title      Checkout integration tests fail about 1 in 5 runs on CI
+  category   engineering/testing (Testing)
+  tags       checkout, integration, tests, fail, retry, schema, idempotency, key
+  confidence 0.65
+  sources    4cab230a0e4f
+  path       /private/var/folders/jz/fcc6mvxs5qn4r58gctcyd2d40000gn/T/ec602-stats-fyrjg2lc/workspace/skills/checkout-integration-tests-fail
+Install with `t2s install <slug> --harness all`.
+
+$ /private/var/folders/jz/fcc6mvxs5qn4r58gctcyd2d40000gn/T/ec602-proposal-verify-yp3q52bn/thread-to-skill/.venv/bin/python -m thread_to_skill --home /var/folders/jz/fcc6mvxs5qn4r58gctcyd2d40000gn/T/ec602-stats-fyrjg2lc/workspace distill f6d20c360d63 --provider offline
+created checkout-500s-prod-deploy v1
+  title      Checkout is returning 500s in prod right after the 14:20 deploy
+  category   operations/incidents (Incident Response)
+  tags       checkout, returning, prod, deploy, migration, app, image, tag
+  confidence 0.61
+  sources    f6d20c360d63
+  path       /private/var/folders/jz/fcc6mvxs5qn4r58gctcyd2d40000gn/T/ec602-stats-fyrjg2lc/workspace/skills/checkout-500s-prod-deploy
+Install with `t2s install <slug> --harness all`.
+
+Repeat the Slack import and merge its existing skill
+
+$ /private/var/folders/jz/fcc6mvxs5qn4r58gctcyd2d40000gn/T/ec602-proposal-verify-yp3q52bn/thread-to-skill/.venv/bin/python -m thread_to_skill --home /var/folders/jz/fcc6mvxs5qn4r58gctcyd2d40000gn/T/ec602-stats-fyrjg2lc/workspace ingest /private/var/folders/jz/fcc6mvxs5qn4r58gctcyd2d40000gn/T/ec602-proposal-verify-yp3q52bn/thread-to-skill/tests/fixtures/slack-export --channel general
+THREAD        SOURCE  CHANNEL  MSGS  TITLE
+────────────  ──────  ───────  ────  ────────────────────────────────────────────────
+4cab230a0e4f  slack   general  10    Our checkout integration tests fail about 1 in …
+
+ingested 1 thread(s) · 10 messages
+redaction: 1 email, 1 github_token
+Indexed in /private/var/folders/jz/fcc6mvxs5qn4r58gctcyd2d40000gn/T/ec602-stats-fyrjg2lc/workspace/index.db
+
+$ /private/var/folders/jz/fcc6mvxs5qn4r58gctcyd2d40000gn/T/ec602-proposal-verify-yp3q52bn/thread-to-skill/.venv/bin/python -m thread_to_skill --home /var/folders/jz/fcc6mvxs5qn4r58gctcyd2d40000gn/T/ec602-stats-fyrjg2lc/workspace distill 4cab230a0e4f --provider offline --on-duplicate merge
+created checkout-integration-tests-fail v2
+  title      Checkout integration tests fail about 1 in 5 runs on CI
+  category   engineering/testing (Testing)
+  tags       checkout, integration, tests, fail, retry, schema, idempotency, key
+  confidence 0.65
+  sources    4cab230a0e4f
+  path       /private/var/folders/jz/fcc6mvxs5qn4r58gctcyd2d40000gn/T/ec602-stats-fyrjg2lc/workspace/skills/checkout-integration-tests-fail
+Install with `t2s install <slug> --harness all`.
+
+Workspace after re-ingestion and merge
+
+$ /private/var/folders/jz/fcc6mvxs5qn4r58gctcyd2d40000gn/T/ec602-proposal-verify-yp3q52bn/thread-to-skill/.venv/bin/python -m thread_to_skill --home /var/folders/jz/fcc6mvxs5qn4r58gctcyd2d40000gn/T/ec602-stats-fyrjg2lc/workspace stats --by-source --by-channel --timeline
+Workspace /private/var/folders/jz/fcc6mvxs5qn4r58gctcyd2d40000gn/T/ec602-stats-fyrjg2lc/workspace
+  threads 2 · skills 2
+  status  active=2
+
+By category
+CATEGORY              LABEL              SKILLS
+────────────────────  ─────────────────  ──────
+engineering/testing   Testing            1
+operations/incidents  Incident Response  1
+
+By source
+SOURCE   THREADS  SKILLS
+───────  ───────  ──────
+slack    1        1
+discord  1        1
+
+By channel
+SOURCE   CHANNEL  THREADS  SKILLS
+───────  ───────  ───────  ──────
+discord  general  1        1
+slack    general  1        1
+
+Timeline
+WEEK      INGESTED  DISTILLED
+────────  ────────  ─────────
+2026-W38  0         0
+2026-W39  0         0
+2026-W40  0         0
+2026-W41  0         0
+2026-W42  0         0
+2026-W43  0         0
+2026-W44  0         0
+2026-W45  0         0
+2026-W46  0         0
+2026-W47  0         0
+2026-W48  0         0
+2026-W49  3         3
+Timeline counts recorded events only. Earlier ingestions may be missing.
+
+Recent events
+  2026-12-02T22:46:38Z  distilled · checkout-integration-tests-fail
+  2026-12-02T22:46:38Z  ingested
+  2026-12-02T22:46:37Z  distilled · checkout-500s-prod-deploy
+  2026-12-02T22:46:37Z  distilled · checkout-integration-tests-fail
+  2026-12-02T22:46:37Z  ingested
+  2026-12-02T22:46:37Z  ingested
+
+$ /private/var/folders/jz/fcc6mvxs5qn4r58gctcyd2d40000gn/T/ec602-proposal-verify-yp3q52bn/thread-to-skill/.venv/bin/python -m thread_to_skill --home /var/folders/jz/fcc6mvxs5qn4r58gctcyd2d40000gn/T/ec602-stats-fyrjg2lc/workspace stats --by-source --by-channel --timeline --json
+{
+  "threads": 2,
+  "skills": 2,
+  "by_status": {
+    "active": 2
+  },
+  "by_category": {
+    "engineering/testing": 1,
+    "operations/incidents": 1
+  },
+  "by_source": {
+    "slack": {
+      "threads": 1,
+      "skills": 1
+    },
+    "discord": {
+      "threads": 1,
+      "skills": 1
+    }
+  },
+  "by_channel": [
+    {
+      "source": "discord",
+      "channel": "general",
+      "threads": 1,
+      "skills": 1
+    },
+    {
+      "source": "slack",
+      "channel": "general",
+      "threads": 1,
+      "skills": 1
+    }
+  ],
+  "timeline": {
+    "2026-W38": {
+      "ingested": 0,
+      "distilled": 0
+    },
+    "2026-W39": {
+      "ingested": 0,
+      "distilled": 0
+    },
+    "2026-W40": {
+      "ingested": 0,
+      "distilled": 0
+    },
+    "2026-W41": {
+      "ingested": 0,
+      "distilled": 0
+    },
+    "2026-W42": {
+      "ingested": 0,
+      "distilled": 0
+    },
+    "2026-W43": {
+      "ingested": 0,
+      "distilled": 0
+    },
+    "2026-W44": {
+      "ingested": 0,
+      "distilled": 0
+    },
+    "2026-W45": {
+      "ingested": 0,
+      "distilled": 0
+    },
+    "2026-W46": {
+      "ingested": 0,
+      "distilled": 0
+    },
+    "2026-W47": {
+      "ingested": 0,
+      "distilled": 0
+    },
+    "2026-W48": {
+      "ingested": 0,
+      "distilled": 0
+    },
+    "2026-W49": {
+      "ingested": 3,
+      "distilled": 3
+    }
+  }
+}
+
+Workspace totals: 2 threads, 2 skills. Timeline totals: 3 ingestions, 3 successful skill saves.
+
+$ /private/var/folders/jz/fcc6mvxs5qn4r58gctcyd2d40000gn/T/ec602-proposal-verify-yp3q52bn/thread-to-skill/.venv/bin/python -m thread_to_skill --home /var/folders/jz/fcc6mvxs5qn4r58gctcyd2d40000gn/T/ec602-stats-fyrjg2lc/workspace validate --all
+ok      checkout-integration-tests-fail: valid Agent Skill
+ok      checkout-500s-prod-deploy: valid Agent Skill
+
+2 skill(s) checked · 0 error(s)
+Exit code: 0
+
+Verified demo totals and channel identity.
+Final archive: EC602_ISSUE33_PROPOSAL_REVIEW.zip
+Regular files: 101
+Size (bytes): 524767
+SHA256: 4a3f5229dfd87ddf9f40ae6c0c0edfb174f6429bd1b2c074c7256a2e6aed73c9
+Verification exit code: 0

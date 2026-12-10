@@ -1,0 +1,40 @@
+2026-12-03T14:29:33-05:00
+$ git rev-parse HEAD
+9d907c4bf65d7649b445ee6be4e0378989af337e
+Exit code: 0
+$ git rev-parse 'HEAD^'
+90a63a0e5ef23675d0ccfe838ec6590b4aece6df
+Exit code: 0
+$ git diff --name-only 90a63a0e5ef23675d0ccfe838ec6590b4aece6df 9d907c4bf65d7649b445ee6be4e0378989af337e
+REPORT.md
+Exit code: 0
+$ git diff --check 90a63a0e5ef23675d0ccfe838ec6590b4aece6df 9d907c4bf65d7649b445ee6be4e0378989af337e
+Exit code: 0
+$ git diff --exit-code 90a63a0e5ef23675d0ccfe838ec6590b4aece6df 9d907c4bf65d7649b445ee6be4e0378989af337e -- src tests pyproject.toml .github examples/demo_stats.py
+Exit code: 0
+$ git diff --no-ext-diff 90a63a0e5ef23675d0ccfe838ec6590b4aece6df 9d907c4bf65d7649b445ee6be4e0378989af337e -- REPORT.md
+diff --git a/REPORT.md b/REPORT.md
+index 1f2f3aa..46ef75d 100644
+--- a/REPORT.md
++++ b/REPORT.md
+@@ -42,9 +42,9 @@ The demo uses temporary storage, synthetic Slack and Discord exports, and the of
+ 
+ ## Member contributions
+ 
+-Zhenyu Shi handled the project’s initial preparation.
+-Yiyang Hong completed the subsequent code development.
+-Both members used Codex to assist their work.
++Zhenyu Shi implemented source and channel statistics and developed the associated CLI options and tests.
++
++Yiyang Hong implemented event-based timeline counting, improved empty-workspace handling, and updated regression tests and documentation.
+ 
+ ## AI assistance
+ 
+Exit code: 0
+$ git status --porcelain
+Exit code: 0
+$ git ls-remote --exit-code --heads origin refs/heads/ec602-stats-complete
+Exit code: 2
+HTTP 422 https://api.github.com/repos/haha-gongzi/thread-to-skill/commits/9d907c4bf65d7649b445ee6be4e0378989af337e
+No commit found for SHA: 9d907c4bf65d7649b445ee6be4e0378989af337e
+The prior implementation validation is carried forward unchanged. No tests were run for this documentation update.

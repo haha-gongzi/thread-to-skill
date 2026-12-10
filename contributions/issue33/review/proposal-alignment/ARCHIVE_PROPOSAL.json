@@ -1,0 +1,25 @@
+{
+  "archive": "EC602_ISSUE33_PROPOSAL_REVIEW.zip",
+  "size_bytes": 524767,
+  "sha256": "4a3f5229dfd87ddf9f40ae6c0c0edfb174f6429bd1b2c074c7256a2e6aed73c9",
+  "file_count": 101,
+  "source_commit": "3f98a2a9d8a5cba12c4f552d8b8db1d479c8e95c",
+  "source_branch": "ec602-stats-complete",
+  "verified_at_utc": "2026-12-02T22:46:38+00:00",
+  "verification": {
+    "log": "ARCHIVE_PROPOSAL_VERIFICATION.log",
+    "zip_integrity_exit_code": 0,
+    "fresh_extraction_exit_code": 0,
+    "clean_source_install_exit_code": 0,
+    "installed_module_provenance": "Non-editable installation from fresh extraction; package, CLI and store modules matched the extracted source.",
+    "python": "3.14.10",
+    "tests_passed": 56,
+    "test_exit_code": 0,
+    "compileall_exit_code": 0,
+    "offline_demo_exit_code": 0,
+    "demo_ingestions": 3,
+    "demo_skill_saves": 3,
+    "demo_skills_validated": 2,
+    "demo_validation_errors": 0
+  }
+}
